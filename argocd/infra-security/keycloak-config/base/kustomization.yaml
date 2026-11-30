@@ -6,3 +6,4 @@ resources:
   - service-account.yaml
   - vault-secrets.yaml
   - postgresql.yaml
+  - backup-rbac.yaml

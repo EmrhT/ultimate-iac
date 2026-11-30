@@ -9,7 +9,7 @@ StartLimitBurst=4
 Type=oneshot
 User=iacuser
 Group=iacuser
-Environment=KUBECONFIG=/home/iacuser/.kube/config
+Environment=KUBECONFIG=/home/iacuser/.kube/homelab-backup-config
 Environment=BACKUP_ROOT=/home/iacuser/homelab-backups
 Environment=RETENTION_DAYS=14
 ExecStart=/home/iacuser/projects/ultimate-iac/operations/backups/homelab-backup.sh

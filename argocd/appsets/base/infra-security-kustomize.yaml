@@ -171,6 +171,13 @@ spec:
         server: https://kubernetes.default.svc
         namespace: "{{ .namespace }}"
       ignoreDifferences:
+        - group: ""
+          kind: Secret
+          name: homelab-backup-token
+          namespace: vault
+          jsonPointers:
+            # Kubernetes populates these fields for a service-account token.
+            - /data
         - group: apps
           kind: StatefulSet
           name: security-sonarqube-postgresql

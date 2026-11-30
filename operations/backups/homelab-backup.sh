@@ -33,8 +33,10 @@ install -d -m 0700 "${BACKUP_ROOT}" "${VAULT_DIR}" "${KEYCLOAK_DIR}"
 exec 9>"${BACKUP_ROOT}/.backup.lock"
 flock -n 9 || { echo "Another backup is already running" >&2; exit 1; }
 
-# Fail before creating files when the Kubernetes API is unavailable.
-kubectl --request-timeout=20s get --raw=/readyz >/dev/null
+# Fail before creating files when the Kubernetes API is unavailable. This
+# namespace-scoped check avoids granting the controller identity non-resource
+# URL access.
+kubectl --request-timeout=20s -n vault get pod vault-0 >/dev/null
 
 echo "Creating Vault Raft snapshot"
 kubectl -n vault wait --for=condition=Ready pod/vault-0 --timeout=120s >/dev/null
@@ -95,6 +97,22 @@ sha256sum "$(basename "${KEYCLOAK_FILE}")" \
   >"$(basename "${KEYCLOAK_FILE}").sha256"
 cd - >/dev/null
 
+# Publish a heartbeat only after both archives have been created and validated.
+# kube-state-metrics exposes Lease renewTime to Prometheus, which alerts when
+# this heartbeat is absent or older than 26 hours.
+heartbeat_time="$(date -u +%Y-%m-%dT%H:%M:%S.000000Z)"
+cat <<EOF | kubectl apply -f - >/dev/null
+apiVersion: coordination.k8s.io/v1
+kind: Lease
+metadata:
+  name: homelab-backup-heartbeat
+  namespace: monitoring
+spec:
+  holderIdentity: iac-controller
+  leaseDurationSeconds: 93600
+  renewTime: "${heartbeat_time}"
+EOF
+
 # Delete expired backup/checksum pairs only after both new backups succeed.
 find "${VAULT_DIR}" -maxdepth 1 -type f \
   \( -name 'vault-*.snap' -o -name 'vault-*.snap.sha256' \) \
@@ -105,3 +123,4 @@ find "${KEYCLOAK_DIR}" -maxdepth 1 -type f \
 
 echo "Created ${VAULT_FILE}"
 echo "Created ${KEYCLOAK_FILE}"
+echo "Renewed monitoring/homelab-backup-heartbeat at ${heartbeat_time}"

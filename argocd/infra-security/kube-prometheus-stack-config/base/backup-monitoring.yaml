@@ -1,0 +1,82 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: homelab-backup-heartbeat
+rules:
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    resourceNames:
+      - homelab-backup-heartbeat
+      - homelab-vault-unseal-key-check
+    verbs: ["get", "update", "patch"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: homelab-backup-heartbeat
+subjects:
+  - kind: ServiceAccount
+    name: homelab-backup
+    namespace: vault
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: homelab-backup-heartbeat
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: homelab-backup
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: homelab-backup.rules
+      rules:
+        - alert: HomelabBackupHeartbeatMissing
+          expr: absent(kube_lease_renew_time{namespace="monitoring",lease="homelab-backup-heartbeat"}) == 1
+          for: 30m
+          labels:
+            severity: critical
+            team: security
+            detector: backup
+          annotations:
+            summary: Homelab Vault and Keycloak backup heartbeat is missing
+            description: The controller has never published a successful backup heartbeat. Vault and Keycloak may not be recoverable from current local backups.
+            runbook_url: https://github.com/EmrhT/ultimate-iac/tree/main/operations/backups
+        - alert: HomelabBackupStale
+          expr: time() - kube_lease_renew_time{namespace="monitoring",lease="homelab-backup-heartbeat"} > 93600
+          for: 15m
+          labels:
+            severity: critical
+            team: security
+            detector: backup
+          annotations:
+            summary: Homelab Vault and Keycloak backups are older than 26 hours
+            description: The controller has not completed and validated both essential-state backups within 26 hours.
+            runbook_url: https://github.com/EmrhT/ultimate-iac/tree/main/operations/backups
+        - alert: HomelabVaultUnsealKeyCheckMissing
+          expr: absent(kube_lease_renew_time{namespace="monitoring",lease="homelab-vault-unseal-key-check"}) == 1
+          for: 24h
+          labels:
+            severity: critical
+            team: security
+            detector: backup
+          annotations:
+            summary: Offline Vault unseal-key storage has not been verified
+            description: No operator attestation confirms that the production Vault unseal keys are stored outside both Kubernetes and iac-controller.
+            runbook_url: https://github.com/EmrhT/ultimate-iac/tree/main/operations/backups
+        - alert: HomelabVaultUnsealKeyCheckStale
+          expr: time() - kube_lease_renew_time{namespace="monitoring",lease="homelab-vault-unseal-key-check"} > 15552000
+          for: 1h
+          labels:
+            severity: critical
+            team: security
+            detector: backup
+          annotations:
+            summary: Offline Vault unseal-key storage verification is older than 180 days
+            description: Reconfirm that the production Vault unseal keys remain readable and stored outside both Kubernetes and iac-controller.
+            runbook_url: https://github.com/EmrhT/ultimate-iac/tree/main/operations/backups
