@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Codex">
   <diagram id="security-alarm-catalogue" name="Security Alarm Catalogue">
-    <mxGraphModel dx="1414" dy="787" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1414" dy="787" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1420" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -10,7 +10,7 @@
         <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#4B5563;" value="Current PagerDuty triggers only — one card per alert rule, with its plain-language meaning" vertex="1">
           <mxGeometry height="24" width="1120" x="340" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="legend" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#374151;" value="&lt;font color=&quot;#B91C1C&quot;&gt;■&lt;/font&gt; Critical &amp;nbsp; &lt;font color=&quot;#D97706&quot;&gt;■&lt;/font&gt; Warning / High &amp;nbsp; &lt;font color=&quot;#2563EB&quot;&gt;■&lt;/font&gt; Audit/API &amp;nbsp; &lt;font color=&quot;#DC2626&quot;&gt;■&lt;/font&gt; Runtime &amp;nbsp; &lt;font color=&quot;#7C3AED&quot;&gt;■&lt;/font&gt; Admission &amp;nbsp; &lt;font color=&quot;#16A34A&quot;&gt;■&lt;/font&gt; Network" vertex="1">
+        <mxCell id="legend" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#374151;" value="&lt;font color=&quot;#B91C1C&quot;&gt;■&lt;/font&gt; Critical &amp;nbsp; &lt;font color=&quot;#D97706&quot;&gt;■&lt;/font&gt; Warning / High &amp;nbsp; &lt;font color=&quot;#2563EB&quot;&gt;■&lt;/font&gt; Audit/API &amp;nbsp; &lt;font color=&quot;#DC2626&quot;&gt;■&lt;/font&gt; Runtime &amp;nbsp; &lt;font color=&quot;#7C3AED&quot;&gt;■&lt;/font&gt; Admission &amp;nbsp; &lt;font color=&quot;#16A34A&quot;&gt;■&lt;/font&gt; Network &amp;nbsp; &lt;font color=&quot;#EA580C&quot;&gt;■&lt;/font&gt; Recovery" vertex="1">
           <mxGeometry height="22" width="940" x="430" y="80" as="geometry" />
         </mxCell>
         <mxCell id="audit-group" parent="1" style="swimlane;html=1;rounded=1;startSize=30;fillColor=#F8FAFC;strokeColor=#2563EB;fontStyle=1;fontColor=#1E3A8A;fontSize=16;" value="Kubernetes Audit — API identity and authorization (5)" vertex="1">
@@ -99,6 +99,21 @@
         </mxCell>
         <mxCell id="t1" parent="trivy-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;align=left;spacing=8;fontSize=14;" value="&lt;b&gt;TrivyRunningImageCVSS9&lt;/b&gt; &lt;font color=&quot;#B91C1C&quot;&gt;CRITICAL&lt;/font&gt;&lt;br&gt;&lt;font&gt;A currently deployed image contains a vulnerability with numeric CVSS 9.0 or higher for 30 minutes. Prometheus groups each incident by CVE and immutable image digest; PagerDuty resolves it when the vulnerable report disappears after remediation.&lt;br&gt;&lt;b&gt;Report-only exceptions:&lt;/b&gt; Podinfo and MkDocs application images remain in Trivy and DefectDojo but do not page.&lt;/font&gt;" vertex="1">
           <mxGeometry height="75" width="1713" x="15" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="backup-group" parent="1" style="swimlane;html=1;rounded=1;startSize=30;fillColor=#FFF7ED;strokeColor=#EA580C;fontStyle=1;fontColor=#7C2D12;fontSize=16;" value="Essential-state recovery — controller backups and offline Vault keys (4)" vertex="1">
+          <mxGeometry height="275" width="1743" x="30" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="backup-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#7C2D12;align=left;spacing=8;fontSize=14;" value="&lt;b&gt;HomelabBackupHeartbeatMissing&lt;/b&gt; &lt;font color=&quot;#B91C1C&quot;&gt;CRITICAL&lt;/font&gt;&lt;br&gt;&lt;font&gt;No successful Vault and Keycloak controller backup has ever published its monitoring Lease. The backup installation, credentials, or first run may be incomplete.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="820" x="25" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="backup-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#7C2D12;align=left;spacing=8;fontSize=14;" value="&lt;b&gt;HomelabBackupStale&lt;/b&gt; &lt;font color=&quot;#B91C1C&quot;&gt;CRITICAL&lt;/font&gt;&lt;br&gt;&lt;font&gt;Both essential-state backups have not completed and validated within 26 hours. The newest Vault snapshot or Keycloak database dump may be outside the recovery objective.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="820" x="875" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="backup-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#7C2D12;align=left;spacing=8;fontSize=14;" value="&lt;b&gt;HomelabVaultUnsealKeyCheckMissing&lt;/b&gt; &lt;font color=&quot;#B91C1C&quot;&gt;CRITICAL&lt;/font&gt;&lt;br&gt;&lt;font&gt;No operator attestation confirms that readable production unseal keys exist outside Kubernetes and the controller. A valid Raft snapshot alone is not enough to recover Vault.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="820" x="25" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="backup-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#7C2D12;align=left;spacing=8;fontSize=14;" value="&lt;b&gt;HomelabVaultUnsealKeyCheckStale&lt;/b&gt; &lt;font color=&quot;#B91C1C&quot;&gt;CRITICAL&lt;/font&gt;&lt;br&gt;&lt;font&gt;The offline unseal-key attestation is older than 180 days. Reconfirm that the matching keys remain readable and stored independently of the systems they recover.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="820" x="875" y="155" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

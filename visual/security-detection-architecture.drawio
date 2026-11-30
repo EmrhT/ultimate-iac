@@ -1,22 +1,22 @@
 <mxfile host="app.diagrams.net" agent="Codex">
   <diagram id="security-detection-architecture" name="Security Detection Architecture">
-    <mxGraphModel dx="1664" dy="926" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1664" dy="926" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="sources-group" parent="1" style="swimlane;html=1;rounded=1;startSize=30;fillColor=#F8FAFC;strokeColor=#94A3B8;fontStyle=1;fontColor=#334155;fontSize=14;" value="Detection Sources" vertex="1">
-          <mxGeometry height="699.5" width="300" x="40" y="120" as="geometry">
+          <mxGeometry height="700" width="300" x="40" y="120" as="geometry">
             <mxRectangle height="30" width="140" x="40" y="120" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="kyverno" parent="sources-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;fontSize=14;" value="&lt;b&gt;Kyverno&lt;/b&gt;&lt;br&gt;&lt;font&gt;Admission policy and workload&lt;br&gt;configuration findings&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="220" x="40" y="240" as="geometry" />
+          <mxGeometry height="75" width="220" x="40" y="145" as="geometry" />
         </mxCell>
         <mxCell id="cilium" parent="sources-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=14;" value="&lt;b&gt;Cilium / Hubble&lt;/b&gt;&lt;br&gt;&lt;font&gt;Network policy enforcement,&lt;br&gt;flow verdicts and metadata&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="230" x="35" y="105" as="geometry" />
+          <mxGeometry height="75" width="230" x="35" y="50" as="geometry" />
         </mxCell>
         <mxCell id="trivy-runtime" parent="sources-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=14;" value="&lt;b&gt;Trivy Operator + Server&lt;/b&gt;&lt;br&gt;&lt;font&gt;Discovers live workload images&lt;br&gt;3 scan Jobs · 24 h rescan&lt;br&gt;Reports · metrics&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="230" x="35" y="600" as="geometry" />
+          <mxGeometry height="80" width="230" x="35" y="400" as="geometry" />
         </mxCell>
         <mxCell id="edge-kyverno-otel" edge="1" parent="sources-group" source="kyverno" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;endArrow=block;endFill=1;fontSize=14;">
           <mxGeometry relative="1" as="geometry">
@@ -40,13 +40,13 @@
           <mxGeometry height="590" width="465" x="400" y="120" as="geometry" />
         </mxCell>
         <mxCell id="audit" parent="collection-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=14;" value="&lt;b&gt;Kubernetes Audit&lt;/b&gt;&lt;br&gt;&lt;font&gt;API identity, RBAC mutations,&lt;br&gt;interactive Pod access&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="220" x="-315" y="375" as="geometry" />
+          <mxGeometry height="75" width="220" x="-315" y="220" as="geometry" />
         </mxCell>
         <mxCell id="falco" parent="collection-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#7F1D1D;fontSize=14;" value="&lt;b&gt;Falco&lt;/b&gt;&lt;br&gt;&lt;font&gt;Container runtime and syscall&lt;br&gt;behaviour&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="220" x="-315" y="500" as="geometry" />
+          <mxGeometry height="75" width="220" x="-315" y="310" as="geometry" />
         </mxCell>
         <mxCell id="otel-security" parent="collection-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=14;" value="&lt;b&gt;Security Events&lt;br&gt;OTel Collector&lt;/b&gt;&lt;br&gt;&lt;font&gt;Audit files · Falco webhook&lt;br&gt;Kyverno reports/events · Talon actions&lt;/font&gt;" vertex="1">
-          <mxGeometry height="105" width="240" x="120" y="430" as="geometry" />
+          <mxGeometry height="105" width="240" x="120" y="420" as="geometry" />
         </mxCell>
         <mxCell id="edge-audit-otel" edge="1" parent="collection-group" source="audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;endArrow=block;endFill=1;fontSize=14;" target="otel-security">
           <mxGeometry relative="1" as="geometry">
@@ -65,7 +65,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="response-group" parent="collection-group" style="swimlane;html=1;rounded=1;startSize=30;fillColor=#F8FAFC;strokeColor=#94A3B8;fontStyle=1;fontColor=#334155;fontSize=14;" value="Automated Runtime Response" vertex="1">
-          <mxGeometry height="125" width="805" y="635" as="geometry" />
+          <mxGeometry height="125" width="805" y="720" as="geometry" />
         </mxCell>
         <mxCell id="falco-talon" parent="response-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#7F1D1D;fontSize=14;" value="&lt;b&gt;Falco Talon&lt;/b&gt;&lt;br&gt;&lt;font&gt;Matches selected Critical&lt;br&gt;Falco runtime events&lt;/font&gt;" vertex="1">
           <mxGeometry height="65" width="180" x="15" y="42" as="geometry" />
@@ -82,20 +82,20 @@
         <mxCell id="edge-label-policy" edge="1" parent="response-group" source="quarantine-label" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;endArrow=block;endFill=1;fontSize=14;" target="clusterwide-quarantine">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-falco-talon" edge="1" parent="collection-group" source="falco" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;endArrow=block;endFill=1;fontSize=14;" target="falco-talon" value="selected Critical events">
+        <mxCell id="edge-falco-talon" edge="1" parent="collection-group" source="falco" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;endArrow=block;endFill=1;fontSize=14;" target="falco-talon">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="-190" y="660" />
-              <mxPoint x="-20" y="660" />
-              <mxPoint x="-20" y="710" />
+              <mxPoint x="-50" y="347" />
+              <mxPoint x="-50" y="790" />
+              <mxPoint x="15" y="790" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-talon-otel" edge="1" parent="collection-group" source="falco-talon" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#EA580C;endArrow=block;endFill=1;fontSize=14;" target="otel-security" value="successful action webhook">
+        <mxCell id="edge-talon-otel" edge="1" parent="collection-group" source="falco-talon" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#EA580C;endArrow=block;endFill=1;fontSize=14;" target="otel-security">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="120" y="620" />
-              <mxPoint x="240" y="620" />
+              <mxPoint x="105" y="690" />
+              <mxPoint x="240" y="690" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -114,13 +114,13 @@
         <mxCell id="delivery-group" parent="1" style="swimlane;html=1;rounded=1;startSize=30;fillColor=#F8FAFC;strokeColor=#94A3B8;fontStyle=1;fontColor=#334155;fontSize=14;" value="Incident Delivery" vertex="1">
           <mxGeometry height="590" width="285" x="1255" y="120" as="geometry" />
         </mxCell>
-        <mxCell id="pagerduty" parent="delivery-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;fontColor=#831843;fontSize=14;" value="&lt;b&gt;PagerDuty&lt;/b&gt;&lt;br&gt;&lt;font&gt;Runtime, network and&lt;br&gt;CVSS 9.0+ incidents&lt;/font&gt;" vertex="1">
+        <mxCell id="pagerduty" parent="delivery-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;fontColor=#831843;fontSize=14;" value="&lt;b&gt;PagerDuty&lt;/b&gt;&lt;br&gt;&lt;font&gt;Runtime, network, CVSS 9.0+&lt;br&gt;and recovery-health incidents&lt;/font&gt;" vertex="1">
           <mxGeometry height="100" width="185" x="65" y="260" as="geometry" />
         </mxCell>
         <mxCell id="alertmanager" parent="delivery-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=14;" value="&lt;b&gt;Alertmanager&lt;/b&gt;&lt;br&gt;&lt;font&gt;Prometheus alert routing&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="185" x="65" y="105" as="geometry" />
         </mxCell>
-        <mxCell id="edge-am-pd" edge="1" parent="delivery-group" source="alertmanager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DB2777;endArrow=block;endFill=1;fontSize=14;" target="pagerduty" value="Cilium + CVSS 9.0+ alerts">
+        <mxCell id="edge-am-pd" edge="1" parent="delivery-group" source="alertmanager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DB2777;endArrow=block;endFill=1;fontSize=14;" target="pagerduty" value="network · CVSS · backup alerts">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=25;fontStyle=1;fontColor=#1F2937;" value="Homelab Kubernetes Security Detection Architecture" vertex="1">
@@ -140,11 +140,11 @@
         <mxCell id="storage-group" parent="1" style="swimlane;html=1;rounded=1;startSize=30;fillColor=#F8FAFC;strokeColor=#94A3B8;fontStyle=1;fontColor=#334155;fontSize=14;" value="Evidence Retention and Alerting" vertex="1">
           <mxGeometry height="590" width="320" x="890" y="120" as="geometry" />
         </mxCell>
-        <mxCell id="prometheus" parent="storage-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=14;" value="&lt;b&gt;Prometheus&lt;/b&gt;&lt;br&gt;&lt;font&gt;Cilium policy-denied rules&lt;br&gt;Trivy CVSS 9.0+ · 30 min hold&lt;/font&gt;" vertex="1">
-          <mxGeometry height="90" width="210" x="80" y="100" as="geometry" />
+        <mxCell id="prometheus" parent="storage-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=14;" value="&lt;b&gt;Prometheus&lt;/b&gt;&lt;br&gt;&lt;font&gt;Cilium policy-denied rules&lt;br&gt;Trivy CVSS 9.0+ · 30 min hold&lt;br&gt;backup and offline-key Lease freshness&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="230" x="70" y="105" as="geometry" />
         </mxCell>
-        <mxCell id="defectdojo-runtime" parent="storage-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=14;" value="&lt;b&gt;DefectDojo&lt;/b&gt;&lt;br&gt;&lt;font&gt;Running-image vulnerability history&lt;/font&gt;" vertex="1">
-          <mxGeometry height="55" width="210" x="50" y="35" as="geometry" />
+        <mxCell id="defectdojo-runtime" parent="storage-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=14;" value="&lt;b&gt;DefectDojo&lt;/b&gt;&lt;br&gt;&lt;font&gt;HIGH / CRITICAL findings grouped by workload or scan&lt;br&gt;Trivy · Kyverno · Falco · Nuclei · kube-bench&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="260" x="30" y="25" as="geometry" />
         </mxCell>
         <mxCell id="elastalert" parent="storage-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=14;" value="&lt;b&gt;ElastAlert2&lt;/b&gt;&lt;br&gt;&lt;font&gt;Source-specific event rules&lt;br&gt;and PagerDuty payloads&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="210" x="90" y="270" as="geometry" />
@@ -166,20 +166,17 @@
         <mxCell id="edge-trivy-prom" edge="1" parent="1" source="trivy-runtime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;endArrow=block;endFill=1;fontSize=14;" target="prometheus">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="370" y="765" />
-              <mxPoint x="370" y="675" />
-              <mxPoint x="875" y="675" />
-              <mxPoint x="875" y="265" />
+              <mxPoint x="370" y="560" />
+              <mxPoint x="840" y="560" />
+              <mxPoint x="840" y="300" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-trivy-dojo" edge="1" parent="1" source="trivy-runtime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;endArrow=block;endFill=1;fontSize=14;" target="defectdojo-runtime">
+        <mxCell id="edge-trivy-dojo" edge="1" parent="1" source="trivy-runtime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;endArrow=block;endFill=1;fontSize=14;" target="dojo-importers">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="370" y="765" />
-              <mxPoint x="370" y="700" />
-              <mxPoint x="875" y="700" />
-              <mxPoint x="875" y="175" />
+              <mxPoint x="370" y="560" />
+              <mxPoint x="500" y="560" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -198,7 +195,48 @@
             <mxPoint x="950" y="520" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#4B5563;" value="Five independent detection sources, alert paths, and retained evidence" vertex="1">
+        <mxCell id="scheduled-scanners" parent="sources-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontSize=14;" value="&lt;b&gt;Scheduled scanners&lt;/b&gt;&lt;br&gt;&lt;font&gt;Nuclei exposure checks&lt;br&gt;kube-bench CIS assessment&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="230" x="35" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="backup-monitor" parent="sources-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=14;" value="&lt;b&gt;Controller backup controls&lt;/b&gt;&lt;br&gt;&lt;font&gt;Vault + Keycloak success Lease&lt;br&gt;offline unseal-key attestation&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="230" x="35" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="dojo-importers" parent="collection-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=14;" value="&lt;b&gt;DefectDojo exporters&lt;/b&gt;&lt;br&gt;&lt;font&gt;normalize and reimport current findings&lt;br&gt;close findings absent from a repeated Test&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="105" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-kyverno-dojo-importers" edge="1" parent="1" source="kyverno" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;endArrow=block;endFill=1;fontSize=14;" target="dojo-importers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="303" />
+              <mxPoint x="370" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-falco-dojo-importers" edge="1" parent="1" source="falco" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;endArrow=block;endFill=1;fontSize=14;" target="dojo-importers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-scheduled-dojo-importers" edge="1" parent="1" source="scheduled-scanners" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;endArrow=block;endFill=1;fontSize=14;" target="dojo-importers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="660" />
+              <mxPoint x="470" y="660" />
+              <mxPoint x="470" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-importers-dojo" edge="1" parent="1" source="dojo-importers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;endArrow=block;endFill=1;fontSize=14;" target="defectdojo-runtime">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-backup-prom" edge="1" parent="1" source="backup-monitor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;endArrow=block;endFill=1;fontSize=14;" target="prometheus" value="Lease freshness">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="810" />
+              <mxPoint x="840" y="810" />
+              <mxPoint x="840" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#4B5563;" value="Cluster detections, scheduled scanners, recovery controls, alert paths, and retained evidence" vertex="1">
           <mxGeometry height="25" width="450" x="530" y="85" as="geometry" />
         </mxCell>
       </root>
