@@ -3,7 +3,7 @@ fullnameOverride: security-trivy
 image:
   registry: docker.io
   repository: aquasec/trivy
-  tag: 0.76.2@sha256:6fa071ef8daa2e58b90cbf1710bedca91adbb3bf98693533226f442035b836a6
+  tag: 0.77.0@sha256:2549d88efbca87517ad102cbd43e741624b5ecd04cb86fa17798774f5a80844c
 
 replicaCount: 1
 

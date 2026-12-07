@@ -70,8 +70,8 @@ prometheus:
 alertmanager:
   alertmanagerSpec:
     image:
-      tag: v0.34.1
-      sha: 84967b9b7ba45e38a9278d3e594305f43d4993c310df3905b51138b816c365f3
+      tag: v0.35.1
+      sha: 9c6c44a21180ab1aad3e3dd94a868ff0ac1870304414593d14bca5066eecf77d
     retention: 12h
     # Select only centrally managed AlertmanagerConfig resources from the
     # monitoring namespace. The route itself limits delivery to team=security.

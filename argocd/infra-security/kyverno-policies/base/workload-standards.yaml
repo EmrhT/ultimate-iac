@@ -211,9 +211,9 @@ spec:
     - name: longhornSystemDigestExceptions
       expression: >-
         [
-          'docker.io/longhornio/longhorn-engine:v1.12.2',
-          'docker.io/longhornio/longhorn-instance-manager:v1.12.2',
-          'docker.io/longhornio/longhorn-manager:v1.12.2'
+          'docker.io/longhornio/longhorn-engine:v1.13.0',
+          'docker.io/longhornio/longhorn-instance-manager:v1.13.0',
+          'docker.io/longhornio/longhorn-manager:v1.13.0'
         ]
     - name: sonarqubeDigestExceptions
       expression: >-

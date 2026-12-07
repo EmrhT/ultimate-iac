@@ -1,9 +1,9 @@
 image:
   registry: docker.io
   repository: library/traefik
-  digest: sha256:5902d68e00708015736416b62faa49d23a2e1d4415649e5831d20b79ba301508
+  digest: sha256:cb035e329ea90292290e0199a062aa9bbc78e427356a63a0f8d31e40b058b3bb
 
-versionOverride: v3.7.14
+versionOverride: v3.7.20
 
 deployment:
   podLabels:

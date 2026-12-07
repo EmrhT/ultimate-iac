@@ -47,7 +47,7 @@ During a Longhorn upgrade, attached volumes temporarily retain their previous
 engine references. The configured automatic engine-upgrade limit migrates at
 most one volume per node at a time after the manager changes the default engine
 image. Longhorn also creates recurring-job Pods from its tag-only manager image
-reference. Only the exact `v1.12.2` engine, instance-manager, and manager
+reference. Only the exact `v1.13.0` engine, instance-manager, and manager
 references listed in `longhornSystemDigestExceptions` are exempt from the
 digest requirement in `longhorn-system`. Other Longhorn chart workloads remain
 digest-pinned, and the repository allowlist and mutable-`latest` check still
@@ -86,7 +86,7 @@ privileged mode implicitly grants capabilities without requiring an
 `add` list.
 
 Longhorn's `discover-proc-kubelet-cmdline` Pod is a version-pinned exception
-to the privileged-container controls. Longhorn 1.12.2 creates this short-lived
+to the privileged-container controls. Longhorn 1.13.0 creates this short-lived
 Pod with `hostPID` and privileged mode to discover kubelet process arguments.
 The exception requires its exact name, namespace, ServiceAccount, container
 name, and manager image digest; it does not trust other Longhorn Pods.
@@ -106,7 +106,7 @@ read-only. Longhorn exceptions are component-specific rather than
 namespace-wide; kube-bench exceptions apply only to its two scanner
 ServiceAccounts and declared host inspection paths. No workload is permitted
 to use `hostIPC`. The Longhorn instance-manager exception includes its
-version-1.12.2 metadata directory at `/var/lib/longhorn/metadata/`.
+version-1.13.0 metadata directory at `/var/lib/longhorn/metadata/`.
 
 Admission-time use of `hostPID`, `hostIPC`, or an unapproved `hostPath`
 is sent to PagerDuty as Critical. Unexpected `hostNetwork` or `hostPort`

@@ -48,7 +48,7 @@ spec:
         object.spec.?serviceAccountName.orValue('default') == 'longhorn-service-account' &&
         variables.containers.exists(c,
           c.name == 'discover-proc-kubelet-cmdline' &&
-          c.image == 'docker.io/longhornio/longhorn-manager:v1.12.2@sha256:60371377cdafd14def4b12d634707c5f79240b5363b5666c5cd2dbd699e2ce6a')
+          c.image == 'docker.io/longhornio/longhorn-manager:v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89')
   validations:
     - expression: >-
         variables.isLonghornKubeletDiscovery ||
@@ -91,7 +91,7 @@ spec:
               capability in ['BPF', 'PERFMON', 'SYS_PTRACE', 'SYS_RESOURCE']) ||
             (object.metadata.namespace == 'kube-system' &&
               object.spec.?serviceAccountName.orValue('default') == 'cilium' &&
-              c.image == 'quay.io/cilium/cilium:v1.19.10@sha256:e86fb55fa703ada191fbd4489513daa19674952c8c3c4985dc3c77ce51ac4f27' &&
+              c.image == 'quay.io/cilium/cilium:v1.19.11@sha256:645cc6f3bca651f48255c08aa235581ff39129c158c4d12af5f656e19995ca63' &&
               ((c.name in ['apply-sysctl-overwrites', 'mount-cgroup'] &&
                   capability in ['SYS_ADMIN', 'SYS_CHROOT', 'SYS_PTRACE']) ||
                 (c.name == 'cilium-agent' &&
@@ -120,7 +120,7 @@ spec:
             (object.metadata.namespace == 'longhorn-system' &&
               object.spec.?serviceAccountName.orValue('default') == 'longhorn-service-account' &&
               c.name == 'longhorn-csi-plugin' &&
-              c.image == 'docker.io/longhornio/longhorn-manager:v1.12.2@sha256:60371377cdafd14def4b12d634707c5f79240b5363b5666c5cd2dbd699e2ce6a' &&
+              c.image == 'docker.io/longhornio/longhorn-manager:v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89' &&
               capability == 'SYS_ADMIN') ||
             (object.metadata.namespace == 'metallb-system' &&
               object.spec.?serviceAccountName.orValue('default') == 'metallb-frr-k8s-controller' &&

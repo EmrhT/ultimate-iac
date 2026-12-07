@@ -27,7 +27,10 @@ spec:
               # Podinfo and MkDocs remain visible in VulnerabilityReports and
               # DefectDojo, but their accepted runtime-image risk must not
               # page on-call.
-              image_repository!~"^ghcr.io/emrht/(podinfo-emrah|mkdocs-content-(general|infra|security))$"
+              # Trivy may normalize GHCR repositories with or without the
+              # registry prefix. Match both forms so these accepted images
+              # remain scanned and exported to DefectDojo without paging.
+              image_repository!~"^(ghcr.io/)?emrht/(podinfo-emrah|mkdocs-content-(general|infra|security))$"
             } == 1
           for: 30m
           labels:

@@ -26,7 +26,7 @@ spec:
             namespace: longhorn-system
             chartRepo: https://charts.longhorn.io
             chart: longhorn
-            chartVersion: 1.12.2
+            chartVersion: 1.13.0
             wave: "-20"
           - name: metrics-server
             namespace: metrics-server
@@ -108,7 +108,7 @@ spec:
             namespace: security-trivy
             chartRepo: https://aquasecurity.github.io/helm-charts
             chart: trivy-operator
-            chartVersion: 0.38.1
+            chartVersion: 0.39.0
             wave: "16"
           - name: security-trivy-dojo
             namespace: security-trivy

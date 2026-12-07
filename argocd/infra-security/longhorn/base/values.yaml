@@ -4,22 +4,22 @@ image:
   longhorn:
     engine:
       registry: docker.io
-      tag: v1.12.2@sha256:64dd477d3f48879a78a5e0911d98b40a433f52e985d7fb6a1396cab9e5290422
+      tag: v1.13.0@sha256:f54790f824bdb855b1226c1376b61393795e89df1522565e54f269da774b2239
     manager:
       registry: docker.io
-      tag: v1.12.2@sha256:60371377cdafd14def4b12d634707c5f79240b5363b5666c5cd2dbd699e2ce6a
+      tag: v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89
     ui:
       registry: docker.io
-      tag: v1.12.2@sha256:c96574473ecf864499cabe15b96b2b00b7a4b14e545e1f35533a7ad760b5c5dd
+      tag: v1.13.0@sha256:82e648c240280696de3120710f5a07198788bad16631375f64d299e6bc85ec87
     instanceManager:
       registry: docker.io
-      tag: v1.12.2@sha256:3ca065d7fd50bb163d1e9d0133dd7d72688e188f95b8c5c991e66dc746fde6bf
+      tag: v1.13.0@sha256:399e06a93e3cf6754aab6642fe5a2afa2e1b10bb7975a0e4a412c6e36085bc6e
     shareManager:
       registry: docker.io
-      tag: v1.12.2@sha256:3143992c42c6d0bdd8179e643dd77f5623b82f81bdc2c4e8dd17a220c808d17b
+      tag: v1.13.0@sha256:fd8cc366d70e9f236f197a6f188905268b06995a2414e2a09f0ff8e97ddbf714
     backingImageManager:
       registry: docker.io
-      tag: v1.12.2@sha256:706bd9bbfac025e3972848c70e129c789022656367c1bfeb69d0a628f7953961
+      tag: v1.13.0@sha256:3f18ad2cced12e8749cf7f4075fd3ea9321370e0985679b454afea94c37e8047
     supportBundleKit:
       registry: docker.io
       tag: v1.0.5@sha256:e3b12204424af4c959da277dbe58faac8e8d31eedaa1f81b4c039e24b39d443e

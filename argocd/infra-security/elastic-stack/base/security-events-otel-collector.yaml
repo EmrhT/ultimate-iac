@@ -102,6 +102,14 @@ data:
               - set(attributes["classification"], "unapproved_identity") where body["objectRef"]["resource"] == "pods" and IsMatch(body["objectRef"]["subresource"], "^(exec|attach|portforward)$") and (body["verb"] == "create" or body["verb"] == "get") and body["stage"] == "ResponseStarted" and body["responseStatus"]["code"] < 400
               - set(attributes["classification"], "unapproved_identity") where body["objectRef"]["resource"] == "pods" and body["objectRef"]["subresource"] == "ephemeralcontainers" and (body["verb"] == "patch" or body["verb"] == "update") and body["stage"] == "ResponseComplete" and body["responseStatus"]["code"] < 400
               - set(attributes["classification"], "service_account") where attributes["classification"] == "unapproved_identity" and IsMatch(attributes["username"], "^system:serviceaccount:")
+              # The controller-host backup service has deliberately narrow
+              # RBAC for exactly these two streaming operations. Keep the
+              # audit records searchable, but do not page for its expected
+              # Vault tunnel or Keycloak database dump. Any other Pod,
+              # namespace, subresource, verb, or service account remains in
+              # the alerting service_account class.
+              - set(attributes["classification"], "backup_approved") where attributes["classification"] == "service_account" and attributes["username"] == "system:serviceaccount:vault:homelab-backup" and body["verb"] == "create" and body["objectRef"]["namespace"] == "vault" and body["objectRef"]["name"] == "vault-0" and body["objectRef"]["subresource"] == "portforward"
+              - set(attributes["classification"], "backup_approved") where attributes["classification"] == "service_account" and attributes["username"] == "system:serviceaccount:vault:homelab-backup" and body["verb"] == "create" and body["objectRef"]["namespace"] == "keycloak" and body["objectRef"]["name"] == "keycloak-postgresql-0" and body["objectRef"]["subresource"] == "exec"
               # OIDC group order is not stable. Search the complete list and
               # apply the admin class last so it wins for dual-group users.
               - set(attributes["classification"], "developer_allowed") where attributes["classification"] != nil and IsMatch(String(body["user"]["groups"]), "keycloak:/platform/devs")
@@ -141,7 +149,7 @@ data:
               # API-server dry runs validate desired RBAC without mutating the
               # cluster. Retain them in Elasticsearch but never page on them.
               - set(attributes["classification"], "rbac_approved") where IsMatch(attributes["classification"], "^rbac_") and IsMatch(String(body["requestURI"]), "(^|[?&])dryRun=All(&|$)")
-              # Longhorn 1.12.2 declares these three RBAC objects. Approve only
+              # Longhorn 1.13.0 declares these three RBAC objects. Approve only
               # Argo CD reconciliation of the exact tracked GitOps resources.
               - set(attributes["classification"], "rbac_approved") where attributes["classification"] == "rbac_high_risk_grant" and attributes["username"] == "system:serviceaccount:argocd:argocd-application-controller" and IsMatch(body["verb"], "^(create|patch|update)$") and body["objectRef"]["resource"] == "clusterroles" and body["objectRef"]["name"] == "longhorn-role" and body["requestObject"]["metadata"]["annotations"]["argocd.argoproj.io/tracking-id"] == "infra-longhorn:rbac.authorization.k8s.io/ClusterRole:longhorn-system/longhorn-role"
               - set(attributes["classification"], "rbac_approved") where attributes["classification"] == "rbac_high_risk_grant" and attributes["username"] == "system:serviceaccount:argocd:argocd-application-controller" and IsMatch(body["verb"], "^(create|patch|update)$") and body["objectRef"]["resource"] == "roles" and body["objectRef"]["namespace"] == "longhorn-system" and body["objectRef"]["name"] == "longhorn" and body["requestObject"]["metadata"]["annotations"]["argocd.argoproj.io/tracking-id"] == "infra-longhorn:rbac.authorization.k8s.io/Role:longhorn-system/longhorn"

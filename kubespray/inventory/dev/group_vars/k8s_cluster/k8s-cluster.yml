@@ -6,7 +6,7 @@ etcd_deployment_type: host
 
 kube_network_plugin: cilium
 kube_owner: root
-cilium_version: 1.19.10
+cilium_version: 1.19.11
 
 # Keep kube-proxy for a conservative Cilium deployment. Service LoadBalancer
 # addresses will be managed by GitOps, so Cilium L2 announcements stay disabled.

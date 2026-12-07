@@ -63,7 +63,7 @@ spec:
         variables.serviceAccount == 'cilium' &&
         variables.containers.exists(c,
           c.name == 'cilium-agent' &&
-          c.image == 'quay.io/cilium/cilium:v1.19.10@sha256:e86fb55fa703ada191fbd4489513daa19674952c8c3c4985dc3c77ce51ac4f27')
+          c.image == 'quay.io/cilium/cilium:v1.19.11@sha256:645cc6f3bca651f48255c08aa235581ff39129c158c4d12af5f656e19995ca63')
     - name: isCiliumEnvoy
       expression: >-
         object.metadata.namespace == 'kube-system' &&
@@ -77,7 +77,7 @@ spec:
         variables.serviceAccount == 'cilium-operator' &&
         variables.containers.exists(c,
           c.name == 'cilium-operator' &&
-          c.image == 'quay.io/cilium/operator-generic:v1.19.10@sha256:b3d1c26d4bc58e307282bad9639b4d598e73f91be1430028f36bc5fdce19a85c')
+          c.image == 'quay.io/cilium/operator-generic:v1.19.11@sha256:1844dfff32907db51b4dd929c2eea6612225f0fb5ce0394b511187f571c7e394')
     - name: isKubeAPIServer
       expression: >-
         object.metadata.namespace == 'kube-system' &&
@@ -136,7 +136,7 @@ spec:
         variables.serviceAccount == 'longhorn-service-account' &&
         variables.containers.exists(c,
           c.name == 'longhorn-csi-plugin' &&
-          c.image == 'docker.io/longhornio/longhorn-manager:v1.12.2@sha256:60371377cdafd14def4b12d634707c5f79240b5363b5666c5cd2dbd699e2ce6a')
+          c.image == 'docker.io/longhornio/longhorn-manager:v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89')
     - name: isLonghornEngineImage
       expression: >-
         object.metadata.namespace == 'longhorn-system' &&
@@ -144,22 +144,22 @@ spec:
         variables.containers.exists(c,
           c.name.startsWith('engine-image-') &&
           c.image in [
-            'docker.io/longhornio/longhorn-engine:v1.12.2',
-            'docker.io/longhornio/longhorn-engine:v1.12.2@sha256:64dd477d3f48879a78a5e0911d98b40a433f52e985d7fb6a1396cab9e5290422'])
+            'docker.io/longhornio/longhorn-engine:v1.13.0',
+            'docker.io/longhornio/longhorn-engine:v1.13.0@sha256:f54790f824bdb855b1226c1376b61393795e89df1522565e54f269da774b2239'])
     - name: isLonghornInstanceManager
       expression: >-
         object.metadata.namespace == 'longhorn-system' &&
         variables.serviceAccount == 'longhorn-service-account' &&
         variables.containers.exists(c,
           c.name == 'instance-manager' &&
-          c.image == 'docker.io/longhornio/longhorn-instance-manager:v1.12.2@sha256:3ca065d7fd50bb163d1e9d0133dd7d72688e188f95b8c5c991e66dc746fde6bf')
+          c.image == 'docker.io/longhornio/longhorn-instance-manager:v1.13.0@sha256:399e06a93e3cf6754aab6642fe5a2afa2e1b10bb7975a0e4a412c6e36085bc6e')
     - name: isLonghornManager
       expression: >-
         object.metadata.namespace == 'longhorn-system' &&
         variables.serviceAccount == 'longhorn-service-account' &&
         variables.containers.exists(c,
           c.name == 'longhorn-manager' &&
-          c.image == 'docker.io/longhornio/longhorn-manager:v1.12.2@sha256:60371377cdafd14def4b12d634707c5f79240b5363b5666c5cd2dbd699e2ce6a')
+          c.image == 'docker.io/longhornio/longhorn-manager:v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89')
     - name: isLonghornKubeletDiscovery
       expression: >-
         object.metadata.namespace == 'longhorn-system' &&
@@ -167,7 +167,7 @@ spec:
         variables.serviceAccount == 'longhorn-service-account' &&
         variables.containers.exists(c,
           c.name == 'discover-proc-kubelet-cmdline' &&
-          c.image == 'docker.io/longhornio/longhorn-manager:v1.12.2@sha256:60371377cdafd14def4b12d634707c5f79240b5363b5666c5cd2dbd699e2ce6a')
+          c.image == 'docker.io/longhornio/longhorn-manager:v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89')
     - name: isLonghornRecurringJob
       expression: >-
         object.metadata.namespace == 'longhorn-system' &&
@@ -176,7 +176,7 @@ spec:
           c.name in ['filesystem-trim', 'prometheus-daily-snapshot',
             'prometheus-daily-snapshot-delete', 'prometheus-daily-trim',
             'security-tools-daily-trim', 'vault-daily-snapshot'] &&
-          c.image == 'docker.io/longhornio/longhorn-manager:v1.12.2@sha256:60371377cdafd14def4b12d634707c5f79240b5363b5666c5cd2dbd699e2ce6a')
+          c.image == 'docker.io/longhornio/longhorn-manager:v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89')
     - name: isMetalLBFrr
       expression: >-
         object.metadata.namespace == 'metallb-system' &&
