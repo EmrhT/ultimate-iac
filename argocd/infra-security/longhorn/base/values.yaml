@@ -35,7 +35,9 @@ image:
       tag: v2.18.0-20261028@sha256:548809cbbb38375d748f478d29d4d0e1b53e4f2662148b9dd18d6fdbfd30cf3a
     resizer:
       registry: docker.io
-      tag: v2.3.0-20261028@sha256:5bcab65750bb6d703c08a8e34531bb211448e285720943859329d439a7f219ce
+      # Longhorn 1.13 still enables RecoverVolumeExpansionFailure. The newer
+      # v2.3.0 build removed that feature gate and exits during startup.
+      tag: v2.2.1@sha256:da560f720351d2c5ed1d3f85ad5a03d3935967a0586810eb2c1ea4d3109493fa
     snapshotter:
       registry: docker.io
       tag: v8.7.0-20261028@sha256:d8c71ac811f65acebabec5c61fc1ce7ad8365868d6a18411e715ca4e3d370f6d
