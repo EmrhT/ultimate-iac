@@ -26,9 +26,10 @@ operator:
     env:
       defectDojoActive: "true"
       defectDojoAutoCreateContext: "true"
-      # Each report is isolated by namespace, stable workload/container test,
-      # and stable service identity, so a reimport only closes findings for the
-      # workload/container represented by that report.
+      # Each report is isolated by namespace and a version-independent logical
+      # workload/container identity. Reimports make the latest report the
+      # current state for that component while retaining closed findings as
+      # history in DefectDojo.
       defectDojoCloseOldFindings: "true"
       defectDojoCloseOldFindingsProductScope: "false"
       defectDojoDeduplicationOnEngagement: "true"
@@ -40,11 +41,16 @@ operator:
       defectDojoEngagementName: 'f"Namespace: {meta[''namespace'']}"'
       defectDojoEvalEngagementName: "true"
       defectDojoEnvName: Development
-      # ReplicaSet names contain the rollout hash. Strip only that final
-      # segment so successive revisions map to the same workload Test.
-      defectDojoTestTitle: 'f"Workload: {meta[''labels''][''trivy-operator.resource.name''].rsplit(''-'', 1)[0] if meta[''labels''][''trivy-operator.resource.kind''] == ''ReplicaSet'' else meta[''labels''][''trivy-operator.resource.name'']} / container: {meta[''labels''][''trivy-operator.container.name'']}"'
+      # Ignore rollout/version hashes in DefectDojo identity. ReplicaSets lose
+      # their rollout hash, while Longhorn's generated instance-manager and
+      # engine-image names map to one logical component Test. The latest
+      # individual report intentionally wins during a rolling update.
+      defectDojoTestTitle: 'f"Workload: {''instance-manager'' if meta[''labels''][''trivy-operator.resource.name''].startswith(''instance-manager-'') else ''engine-image'' if meta[''labels''][''trivy-operator.resource.name''].startswith(''engine-image-ei-'') else meta[''labels''][''trivy-operator.resource.name''].rsplit(''-'', 1)[0] if meta[''labels''][''trivy-operator.resource.kind''] == ''ReplicaSet'' else meta[''labels''][''trivy-operator.resource.name'']} / container: {''engine-image'' if meta[''labels''][''trivy-operator.container.name''].startswith(''engine-image-ei-'') else meta[''labels''][''trivy-operator.container.name'']}"'
       defectDojoEvalTestTitle: "true"
-      defectDojoServiceName: 'f"{meta[''namespace'']}/{meta[''labels''][''trivy-operator.resource.name''].rsplit(''-'', 1)[0] if meta[''labels''][''trivy-operator.resource.kind''] == ''ReplicaSet'' else meta[''labels''][''trivy-operator.resource.name'']}/{meta[''labels''][''trivy-operator.container.name'']}"'
+      # Match the Trivy Operator parser's namespace/kind/name/container service
+      # format. The transformation below applies the same name normalization
+      # inside the uploaded report, where DefectDojo derives Finding.service.
+      defectDojoServiceName: 'f"{meta[''namespace'']}/{meta[''labels''][''trivy-operator.resource.kind'']}/{''instance-manager'' if meta[''labels''][''trivy-operator.resource.name''].startswith(''instance-manager-'') else ''engine-image'' if meta[''labels''][''trivy-operator.resource.name''].startswith(''engine-image-ei-'') else meta[''labels''][''trivy-operator.resource.name''].rsplit(''-'', 1)[0] if meta[''labels''][''trivy-operator.resource.kind''] == ''ReplicaSet'' else meta[''labels''][''trivy-operator.resource.name'']}/{''engine-image'' if meta[''labels''][''trivy-operator.container.name''].startswith(''engine-image-ei-'') else meta[''labels''][''trivy-operator.container.name'']}"'
       defectDojoEvalServiceName: "true"
       # Empty tags avoid concurrent reimports racing while replacing tags on
       # a shared DefectDojo Test. Namespace/workload identity is structural.
@@ -70,7 +76,31 @@ operator:
             set -euo pipefail
             exec jq -f /scripts/normalize-unknown-severity.jq
           normalize-unknown-severity.jq: |
-            .report.vulnerabilities |= map(
+            # DefectDojo's Trivy Operator parser derives Finding.service from
+            # these labels. Normalize volatile names in the uploaded copy so
+            # close_old_findings sees successive versions as one component.
+            .metadata.labels["trivy-operator.resource.name"] = (
+              .metadata.labels["trivy-operator.resource.name"] as $name
+              | .metadata.labels["trivy-operator.resource.kind"] as $kind
+              | if ($name | startswith("instance-manager-")) then
+                  "instance-manager"
+                elif ($name | startswith("engine-image-ei-")) then
+                  "engine-image"
+                elif $kind == "ReplicaSet" then
+                  ($name | sub("-[^-]+$"; ""))
+                else
+                  $name
+                end
+            )
+            | .metadata.labels["trivy-operator.container.name"] = (
+                .metadata.labels["trivy-operator.container.name"] as $container
+                | if ($container | startswith("engine-image-ei-")) then
+                    "engine-image"
+                  else
+                    $container
+                  end
+              )
+            | .report.vulnerabilities |= map(
               if .severity == "UNKNOWN" and (try (.score | tonumber) catch 0) >= 9 then
                 .severity = "CRITICAL"
               elif .severity == "UNKNOWN" and (try (.score | tonumber) catch 0) >= 7 then

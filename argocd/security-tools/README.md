@@ -113,8 +113,18 @@ continues to import the transformed report with DefectDojo's `Trivy Operator
 Scan` parser. The Asset is `Kubernetes runtime
 image vulnerabilities - homelab cluster`; each Kubernetes namespace becomes
 an Engagement, and each stable workload/container identity becomes a Test. A
-ReplicaSet's rollout hash is removed from that identity. This makes the UI
-navigable and scopes `close_old_findings` to one workload/container service.
+ReplicaSet's rollout hash is removed from that identity. Longhorn's generated
+instance-manager and engine-image hashes are also removed, so image-version
+changes reimport into the same logical component Test. The latest individual
+report intentionally represents current state; during a rolling update, the
+last version imported temporarily wins. `close_old_findings=true` makes
+findings absent from that latest report inactive while preserving them as
+history. The transformation also normalizes the uploaded report's resource and
+container labels because DefectDojo's Trivy Operator parser derives each
+Finding's service identity from those labels. The caller-supplied service uses
+the same `namespace/kind/name/container` format. This makes the UI navigable
+and prevents retired generated workload names from leaving separate active
+Tests.
 The importer sends every HIGH and CRITICAL finding to DefectDojo, including
 the normalized score-backed UNKNOWN findings. PagerDuty is independently more
 selective and uses the Operator's
@@ -127,7 +137,9 @@ components such as OAuth2 Proxy remain pageable because suppression matches
 only the four application image repositories.
 
 DefectDojo `close_old_findings` is enabled with a caller-supplied stable service
-identity made from namespace, workload, and container. Trivy Operator is
+identity made from namespace, logical workload, and container, excluding image
+versions and generated rollout hashes. `do_not_reactivate=false` allows a
+rollback or recurring vulnerability to become active again. Trivy Operator is
 explicitly limited to current Deployment revisions. Before the first grouped
 import, remove reports owned by zero-replica historical ReplicaSets; this
 prevents an old report created before current-revision filtering from becoming
