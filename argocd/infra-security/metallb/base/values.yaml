@@ -10,10 +10,7 @@ speaker:
     tag: v0.16.2@sha256:9bcf1a453fd531f1f418c9dda38fc283899823d7238332a3bf7eba2a53f97a62
   logLevel: info
 
-frr-k8s:
-  frrk8s:
-    image:
-      tag: v0.0.27@sha256:fe50e1da877653c95bc4cee661930f41e6e80627a71ab5e6268d09112aaf2ef5
-    frr:
-      image:
-        tag: 10.6.2@sha256:9ab49c01800cdbce7aee3f11787094a062c6448168dc07fb1346364a9fab88f0
+# This cluster advertises LoadBalancer addresses with L2Advertisement only.
+# Do not deploy the FRR-K8s BGP backend that MetalLB enables by default.
+frrk8s:
+  enabled: false

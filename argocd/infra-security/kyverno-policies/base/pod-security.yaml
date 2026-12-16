@@ -123,15 +123,6 @@ spec:
               c.image == 'docker.io/longhornio/longhorn-manager:v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89' &&
               capability == 'SYS_ADMIN') ||
             (object.metadata.namespace == 'metallb-system' &&
-              object.spec.?serviceAccountName.orValue('default') == 'metallb-frr-k8s-controller' &&
-              ((c.name == 'controller' &&
-                  c.image == 'quay.io/metallb/frr-k8s:v0.0.27@sha256:fe50e1da877653c95bc4cee661930f41e6e80627a71ab5e6268d09112aaf2ef5' &&
-                  capability == 'NET_RAW') ||
-                (c.name == 'frr' &&
-                  c.image == 'quay.io/frrouting/frr:10.6.2@sha256:9ab49c01800cdbce7aee3f11787094a062c6448168dc07fb1346364a9fab88f0' &&
-                  capability in ['NET_ADMIN', 'NET_BIND_SERVICE', 'NET_RAW',
-                    'SYS_ADMIN']))) ||
-            (object.metadata.namespace == 'metallb-system' &&
               object.spec.?serviceAccountName.orValue('default') == 'metallb-speaker' &&
               c.name == 'speaker' &&
               c.image == 'quay.io/metallb/speaker:v0.16.2@sha256:9bcf1a453fd531f1f418c9dda38fc283899823d7238332a3bf7eba2a53f97a62' &&

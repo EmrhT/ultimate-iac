@@ -167,7 +167,6 @@ spec:
           'quay.io/argoproj/',
           'quay.io/brancz/',
           'quay.io/cilium/',
-          'quay.io/frrouting/',
           'quay.io/jetstack/',
           'quay.io/keycloak/',
           'quay.io/kiwigrid/',
