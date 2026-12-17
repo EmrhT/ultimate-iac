@@ -51,7 +51,11 @@ defaultSettings:
   defaultReplicaCount: 2
   replicaAutoBalance: best-effort
   replicaSoftAntiAffinity: false
-  storageMinimalAvailablePercentage: 15
+  storageMinimalAvailablePercentage: 10
+  # The Longhorn data path uses a dedicated disk. Keep a small filesystem
+  # reserve; storageMinimalAvailablePercentage enforces the 10% free-space
+  # safety threshold used for replica scheduling.
+  storageReservedPercentageForDefaultDisk: 5
   removeSnapshotsDuringFilesystemTrim: true
   # Keep enough headroom for the old and replacement V1 instance managers to
   # coexist during engine-image upgrades on the 4-vCPU worker nodes.

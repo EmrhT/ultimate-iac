@@ -1,0 +1,59 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: longhorn
+  labels:
+    release: kube-prometheus-stack
+spec:
+  namespaceSelector:
+    matchNames:
+      - longhorn-system
+  selector:
+    matchLabels:
+      app: longhorn-manager
+  endpoints:
+    - port: manager
+      path: /metrics
+      interval: 60s
+      scrapeTimeout: 30s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: longhorn-capacity
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: longhorn-capacity.rules
+      rules:
+        - alert: LonghornNodeAllocationAtLimit
+          expr: |
+            longhorn_node_storage_scheduled_bytes
+              /
+            (longhorn_node_storage_capacity_bytes - longhorn_node_storage_reservation_bytes)
+              >= 1.50
+          for: 5m
+          labels:
+            severity: critical
+            team: security
+            detector: longhorn
+          annotations:
+            summary: Longhorn replica allocation reached 150% on {{ $labels.node }}
+            description: Logical replica allocation on {{ $labels.node }} is {{ $value | humanizePercentage }} of usable Longhorn disk capacity. New or replacement replicas may no longer be schedulable on this node.
+            runbook_url: https://github.com/EmrhT/ultimate-iac/tree/main/argocd/infra-security/longhorn
+        - alert: LonghornNodePhysicalUsageCritical
+          expr: |
+            longhorn_node_storage_usage_bytes
+              /
+            longhorn_node_storage_capacity_bytes
+              >= 0.90
+          for: 5m
+          labels:
+            severity: critical
+            team: security
+            detector: longhorn
+          annotations:
+            summary: Longhorn disk usage reached 90% on {{ $labels.node }}
+            description: Physical Longhorn disk usage on {{ $labels.node }} is {{ $value | humanizePercentage }}. Longhorn's 10% minimum-free safety margin has been reached and replica scheduling is expected to stop.
+            runbook_url: https://github.com/EmrhT/ultimate-iac/tree/main/argocd/infra-security/longhorn

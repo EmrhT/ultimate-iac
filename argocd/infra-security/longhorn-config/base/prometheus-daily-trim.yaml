@@ -4,11 +4,12 @@ metadata:
   name: prometheus-daily-trim
   namespace: longhorn-system
 spec:
-  # 08:30 Europe/Istanbul (the cluster schedules these jobs in UTC).
-  # Trim after old-snapshot cleanup and before creating the new recovery point.
-  # removeSnapshotsDuringFilesystemTrim is enabled, so the previous daily
-  # snapshot is removed here and replaced by the 09:00 snapshot.
-  cron: "30 5 * * *"
+  # 14:30 and 23:30 Europe/Istanbul (11:30 and 20:30 UTC).
+  # Trim 30 minutes after snapshot cleanup and 30 minutes before the new
+  # recovery point. This job is assigned only to Prometheus, never Vault.
+  # removeSnapshotsDuringFilesystemTrim is enabled, so the previous snapshot
+  # is removed here and replaced by the next scheduled snapshot.
+  cron: "30 11,20 * * *"
   task: filesystem-trim
   retain: 0
   concurrency: 1

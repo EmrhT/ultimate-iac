@@ -3,5 +3,7 @@ preUpgradeChecker:
 longhornManager:
   priorityClass: system-node-critical
 defaultSettings:
-  # Keep logical replica allocation within physical Longhorn disk capacity.
-  storageOverProvisioningPercentage: 100
+  # Permit logical replica allocation up to 150% of usable disk capacity.
+  # Physical consumption is independently protected by the 10% minimum-free
+  # threshold configured in the base values and monitored by Prometheus.
+  storageOverProvisioningPercentage: 150

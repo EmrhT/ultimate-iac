@@ -4,8 +4,9 @@ metadata:
   name: prometheus-daily-snapshot
   namespace: longhorn-system
 spec:
-  # 09:00 Europe/Istanbul (the cluster schedules these jobs in UTC).
-  cron: "0 6 * * *"
+  # 15:00 and 00:00 Europe/Istanbul (12:00 and 21:00 UTC).
+  # Create a fresh recovery point 30 minutes after each filesystem trim.
+  cron: "0 12,21 * * *"
   task: snapshot
   retain: 1
   concurrency: 1

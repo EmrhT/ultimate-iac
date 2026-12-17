@@ -4,9 +4,9 @@ metadata:
   name: prometheus-daily-snapshot-delete
   namespace: longhorn-system
 spec:
-  # 08:00 Europe/Istanbul (the cluster schedules these jobs in UTC).
-  # Purge excess/system snapshots before trimming the volume.
-  cron: "0 5 * * *"
+  # 14:00 and 23:00 Europe/Istanbul (11:00 and 20:00 UTC).
+  # Start each maintenance chain by purging excess/system snapshots.
+  cron: "0 11,20 * * *"
   task: snapshot-delete
   retain: 1
   concurrency: 1
