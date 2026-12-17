@@ -3,4 +3,5 @@ preUpgradeChecker:
 longhornManager:
   priorityClass: system-node-critical
 defaultSettings:
-  storageOverProvisioningPercentage: 200
+  # Keep logical replica allocation within physical Longhorn disk capacity.
+  storageOverProvisioningPercentage: 100
