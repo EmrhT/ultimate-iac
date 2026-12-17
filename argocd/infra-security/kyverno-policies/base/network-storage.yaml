@@ -123,13 +123,13 @@ spec:
     - name: isLonghornCsiController
       expression: >-
         object.metadata.namespace == 'longhorn-system' &&
-        variables.serviceAccount == 'longhorn-service-account' &&
+        variables.serviceAccount == 'longhorn-csi-service-account' &&
         variables.containers.exists(c,
           c.image in [
-            'docker.io/longhornio/csi-attacher:v4.13.0-20261028@sha256:ea664f8c24e3186a24d7fd65a2e7405dd7c88fa2c1c5bba5e20d191bad3e5719',
-            'docker.io/longhornio/csi-provisioner:v5.3.0-20261028@sha256:7e4f3749b5796a2f8d8590c3913e2e652f1c532df1042abd28c22fa1a915a039',
-            'docker.io/longhornio/csi-resizer:v2.3.0-20261028@sha256:5bcab65750bb6d703c08a8e34531bb211448e285720943859329d439a7f219ce',
-            'docker.io/longhornio/csi-snapshotter:v8.7.0-20261028@sha256:d8c71ac811f65acebabec5c61fc1ce7ad8365868d6a18411e715ca4e3d370f6d'])
+            'docker.io/longhornio/csi-attacher:v4.13.1-20261210@sha256:215c7c0b3784d0af245226584134d75f30c6035fe84eba9e5da55743bd89a1d9',
+            'docker.io/longhornio/csi-provisioner:v6.4.1-20261210@sha256:2a3e233c3a426e243854bec8be4f564e09482ebe8428d7f8f208fa3cc96ffeb9',
+            'docker.io/longhornio/csi-resizer:v2.3.1-20261210@sha256:648e9153a979b539765ad43b94e2f3cfbe0b20b41dbf3261e87af44d386e6d8b',
+            'docker.io/longhornio/csi-snapshotter:v8.7.1-20261210@sha256:dea0ba25b40fe3b81fbb510629b2f6e6172e03b751ccfff5646bb8d7861cafdd'])
     - name: isLonghornCsiPlugin
       expression: >-
         object.metadata.namespace == 'longhorn-system' &&
@@ -239,11 +239,10 @@ spec:
             v.hostPath.path in ['/var/run/cilium/hubble',
               '/var/lib/otelcol-cilium-hubble']) ||
           (variables.isFalco &&
-            v.hostPath.path in ['/var/run/docker.sock',
-              '/run/podman/podman.sock', '/run/host-containerd/containerd.sock',
-              '/run/containerd/containerd.sock', '/run/crio/crio.sock',
-              '/run/k3s/containerd/containerd.sock', '/boot', '/lib/modules',
-              '/usr', '/etc', '/sys/kernel', '/proc']) ||
+            v.hostPath.path in ['/var/run', '/run/podman',
+              '/run/host-containerd', '/run/containerd', '/run/crio',
+              '/run/k3s/containerd', '/boot', '/lib/modules', '/usr', '/etc',
+              '/sys/kernel', '/proc']) ||
           (variables.isCilium &&
             v.hostPath.path in ['/var/run/cilium', '/var/run/netns',
               '/sys/fs/bpf', '/proc', '/run/cilium/cgroupv2', '/opt/cni/bin',
