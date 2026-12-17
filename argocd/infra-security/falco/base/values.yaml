@@ -8,7 +8,7 @@ image:
   tag: 0.45.2@sha256:1562a643953f938e02f47319b5214d93a235f11f646d60e9b8a516fd5a64698e
 falcoctl:
   image:
-    tag: 0.13.0@sha256:0eeb79adc580ae6a5abfdefd7f8f0fed9151fcb545f015c84e8f1d7b2d8a6b02
+    tag: 0.14.2@sha256:d9d2591057eb514b1fbfb57ebf5ae52f3e938e4797dec1b8f7ce422dace81d83
 falco:
   json_output: true
   json_include_output_property: true

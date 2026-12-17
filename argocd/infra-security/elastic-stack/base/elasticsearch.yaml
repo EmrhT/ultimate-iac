@@ -3,8 +3,8 @@ kind: Elasticsearch
 metadata:
   name: platform
 spec:
-  version: 9.5.7
-  image: docker.elastic.co/elasticsearch/elasticsearch@sha256:b1afeff2d9675608c0a02c08af0086b2fba24a50a24f199d5be896403bce591e
+  version: 9.5.8
+  image: docker.elastic.co/elasticsearch/elasticsearch@sha256:4108bfc5969511f39c60fd48183122436895e5363acaf6604c491a416f68ba9c
   nodeSets:
     - name: default
       count: 1

@@ -10,8 +10,8 @@ grafana:
     security.no-name.win/falco-unexpected-root: "false"
     security.no-name.win/falco-service-account-access: "false"
   image:
-    tag: 13.3.0
-    sha: 488984b716c0862639f91a698adbe2862677a5a07bad42da5f03f3030883b205
+    tag: 13.3.3
+    sha: 2bffd29b5a58a36c1ad6018638ad6cc20c6f7f957e060c666b2d2ecea71888db
   initChownData:
     image:
       tag: "1.38.0"
@@ -95,17 +95,18 @@ prometheus-node-exporter:
 
 kube-state-metrics:
   image:
-    tag: v2.20.0
-    sha: sha256:01171220c7c059afc85034ffe687bfe7249e41c0cc46fbe9a5128503ceee3016
+    tag: v2.21.0
+    sha: sha256:bf09d9eb888c7d1245005957b2749e8ae6418fc47c65c1ad0683ffc44752628f
 
 prometheusOperator:
   image:
-    tag: v0.94.1
-    sha: ee7157809d227e2f9c112b329a9732bca4eb65d4df157ce83111f4debe4646fd
+    # Keep the operator aligned with the CRDs bundled by chart 96.4.0.
+    tag: v0.95.2
+    sha: 68b7961414d440d8561504bfbaa02b1c74f3422b6d280ae90dcf25a2d37ae034
   prometheusConfigReloader:
     image:
-      tag: v0.94.1
-      sha: ac2f46e50daebc6163d2ba17adbbbc7fe8f51a0000e7961e821dcb9331b3702f
+      tag: v0.95.2
+      sha: b4adf5166416c4d8bd2c77dc12a5402f47e7a5daa27e08a3bcdf1191e94f1a23
   thanosImage:
     tag: v0.42.4
     sha: ce7e48cbbaec82cb3b4eb1c348f90de92976edcd4148dc9a0f1394cc43e09422

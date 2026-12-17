@@ -13,8 +13,8 @@ podLabels:
 
 image:
   repository: quay.io/keycloak/keycloak
-  tag: "26.8.2"
-  digest: sha256:c126f032d43b941ed7c5ccca7d6571596d8eab84d748afd7c86989e48ef07b8f
+  tag: "26.8.3"
+  digest: sha256:95de2c5998d1992acdaea863aa4c71054cce7ee2e07db80936c8785564308c4e
   pullPolicy: IfNotPresent
 
 args:

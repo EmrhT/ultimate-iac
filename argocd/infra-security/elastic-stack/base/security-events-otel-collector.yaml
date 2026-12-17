@@ -149,7 +149,7 @@ data:
               # API-server dry runs validate desired RBAC without mutating the
               # cluster. Retain them in Elasticsearch but never page on them.
               - set(attributes["classification"], "rbac_approved") where IsMatch(attributes["classification"], "^rbac_") and IsMatch(String(body["requestURI"]), "(^|[?&])dryRun=All(&|$)")
-              # Longhorn 1.13.0 declares these three RBAC objects. Approve only
+              # Longhorn 1.13.1 declares these three RBAC objects. Approve only
               # Argo CD reconciliation of the exact tracked GitOps resources.
               - set(attributes["classification"], "rbac_approved") where attributes["classification"] == "rbac_high_risk_grant" and attributes["username"] == "system:serviceaccount:argocd:argocd-application-controller" and IsMatch(body["verb"], "^(create|patch|update)$") and body["objectRef"]["resource"] == "clusterroles" and body["objectRef"]["name"] == "longhorn-role" and body["requestObject"]["metadata"]["annotations"]["argocd.argoproj.io/tracking-id"] == "infra-longhorn:rbac.authorization.k8s.io/ClusterRole:longhorn-system/longhorn-role"
               - set(attributes["classification"], "rbac_approved") where attributes["classification"] == "rbac_high_risk_grant" and attributes["username"] == "system:serviceaccount:argocd:argocd-application-controller" and IsMatch(body["verb"], "^(create|patch|update)$") and body["objectRef"]["resource"] == "roles" and body["objectRef"]["namespace"] == "longhorn-system" and body["objectRef"]["name"] == "longhorn" and body["requestObject"]["metadata"]["annotations"]["argocd.argoproj.io/tracking-id"] == "infra-longhorn:rbac.authorization.k8s.io/Role:longhorn-system/longhorn"

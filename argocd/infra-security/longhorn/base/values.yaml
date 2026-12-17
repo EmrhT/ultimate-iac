@@ -4,46 +4,44 @@ image:
   longhorn:
     engine:
       registry: docker.io
-      tag: v1.13.0@sha256:f54790f824bdb855b1226c1376b61393795e89df1522565e54f269da774b2239
+      tag: v1.13.1@sha256:825b917c164af2bf388e1e1b8e45c85d090df828f50bffe3a8c06406caac0f9a
     manager:
       registry: docker.io
-      tag: v1.13.0@sha256:dfe39d0ce270c68b333d8b32bec41ee540b7a099ccc598ea312337a85c20fd89
+      tag: v1.13.1@sha256:be2058261130ae5b8bbd58523374fe6bcba4aac8e7c353f5b3232fa159796622
     ui:
       registry: docker.io
-      tag: v1.13.0@sha256:82e648c240280696de3120710f5a07198788bad16631375f64d299e6bc85ec87
+      tag: v1.13.1@sha256:2a8213800465c7d21d2255479d796890b4e734e9b66a7116efe0f923f2f4fcf6
     instanceManager:
       registry: docker.io
-      tag: v1.13.0@sha256:399e06a93e3cf6754aab6642fe5a2afa2e1b10bb7975a0e4a412c6e36085bc6e
+      tag: v1.13.1@sha256:1f256889ea26ffa322b27aabe0bcec85d68d4f886b9b1b724784b9009f65e857
     shareManager:
       registry: docker.io
-      tag: v1.13.0@sha256:fd8cc366d70e9f236f197a6f188905268b06995a2414e2a09f0ff8e97ddbf714
+      tag: v1.13.1@sha256:08cb1f451895c22d6746c78a78ac423d84851f70da3a0d7cbf616d7892406d8a
     backingImageManager:
       registry: docker.io
-      tag: v1.13.0@sha256:3f18ad2cced12e8749cf7f4075fd3ea9321370e0985679b454afea94c37e8047
+      tag: v1.13.1@sha256:a34b8f50100aad73c825ab32e0c686213f768af7f6ace0a000882def31c223bb
     supportBundleKit:
       registry: docker.io
-      tag: v1.0.5@sha256:e3b12204424af4c959da277dbe58faac8e8d31eedaa1f81b4c039e24b39d443e
+      tag: v1.1.5@sha256:f6e56eaf4859a4e8a60fde8d73063e17402f36d10d76e50c8a9a30b2e2bbd2fc
   csi:
     attacher:
       registry: docker.io
-      tag: v4.13.0-20261028@sha256:ea664f8c24e3186a24d7fd65a2e7405dd7c88fa2c1c5bba5e20d191bad3e5719
+      tag: v4.13.1-20261210@sha256:215c7c0b3784d0af245226584134d75f30c6035fe84eba9e5da55743bd89a1d9
     provisioner:
       registry: docker.io
-      tag: v5.3.0-20261028@sha256:7e4f3749b5796a2f8d8590c3913e2e652f1c532df1042abd28c22fa1a915a039
+      tag: v6.4.1-20261210@sha256:2a3e233c3a426e243854bec8be4f564e09482ebe8428d7f8f208fa3cc96ffeb9
     nodeDriverRegistrar:
       registry: docker.io
-      tag: v2.18.0-20261028@sha256:548809cbbb38375d748f478d29d4d0e1b53e4f2662148b9dd18d6fdbfd30cf3a
+      tag: v2.18.1-20261210@sha256:3299ba2487a9929e75ab900416a32902b8b2573d37f79f69a2f22fd4d28a4528
     resizer:
       registry: docker.io
-      # Longhorn 1.13 still enables RecoverVolumeExpansionFailure. The newer
-      # v2.3.0 build removed that feature gate and exits during startup.
-      tag: v2.2.1@sha256:da560f720351d2c5ed1d3f85ad5a03d3935967a0586810eb2c1ea4d3109493fa
+      tag: v2.3.1-20261210@sha256:648e9153a979b539765ad43b94e2f3cfbe0b20b41dbf3261e87af44d386e6d8b
     snapshotter:
       registry: docker.io
-      tag: v8.7.0-20261028@sha256:d8c71ac811f65acebabec5c61fc1ce7ad8365868d6a18411e715ca4e3d370f6d
+      tag: v8.7.1-20261210@sha256:dea0ba25b40fe3b81fbb510629b2f6e6172e03b751ccfff5646bb8d7861cafdd
     livenessProbe:
       registry: docker.io
-      tag: v2.20.0-20261028@sha256:e2087b95b5ab830ae3273c8635bf44676c2bf051e687758aa7e2167f2e0b3742
+      tag: v2.20.1-20261210@sha256:5ee22a46ce50b6796189ef96b3ca2f8eaba596c9ee2448f4e07cc3ec39db97c7
 
 persistence:
   defaultClass: true

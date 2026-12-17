@@ -3,8 +3,8 @@ kind: Kibana
 metadata:
   name: platform
 spec:
-  version: 9.5.7
-  image: docker.elastic.co/kibana/kibana@sha256:19a45a3ef66233e8d4bbace6dc8dc13ef7655b7ec40e2bbe91b3f68e81cf0d84
+  version: 9.5.8
+  image: docker.elastic.co/kibana/kibana@sha256:942e2879d90de5a29623757687fa840025af8dc1241018e0c839cafb70c9e1d7
   count: 1
   elasticsearchRef:
     name: platform
