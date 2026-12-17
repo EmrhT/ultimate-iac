@@ -53,6 +53,9 @@ defaultSettings:
   replicaSoftAntiAffinity: false
   storageMinimalAvailablePercentage: 15
   removeSnapshotsDuringFilesystemTrim: true
+  # Keep enough headroom for the old and replacement V1 instance managers to
+  # coexist during engine-image upgrades on the 4-vCPU worker nodes.
+  guaranteedInstanceManagerCPU: '{"v1":"8","v2":"12"}'
   # Upgrade at most one attached volume engine per node at a time after the
   # manager changes the default engine image.
   concurrentAutomaticEngineUpgradePerNodeLimit: 1
