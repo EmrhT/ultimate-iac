@@ -50,3 +50,5 @@ terraform.rc
 visual/.$*.bkp
 
 *.dtmp
+
+kubespray/.venv-v2.32/*
