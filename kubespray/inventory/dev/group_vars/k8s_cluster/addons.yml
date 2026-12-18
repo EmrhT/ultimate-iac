@@ -5,9 +5,8 @@ helm_enabled: true
 # the separate top-level GitOps configuration.
 csi_snapshot_controller_enabled: false
 
-# Kubespray v2.31.0 bundles cert-manager 1.15.3, which does not support
-# Kubernetes 1.35. A compatible release will be managed by the separate
-# top-level GitOps configuration.
+# Kubespray v2.32.0 bundles cert-manager 1.15.3, which is intentionally not
+# used here. cert-manager remains owned by the separate GitOps application.
 cert_manager_enabled: false
 
 argocd_enabled: false

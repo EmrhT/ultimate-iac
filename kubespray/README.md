@@ -13,7 +13,7 @@ installation or a custom wrapper script.
 
 | Component | Configuration |
 | --- | --- |
-| Kubernetes | `v1.35.4` |
+| Kubernetes | `v1.36.4` |
 | Topology | One control-plane/etcd node and three workers |
 | Container runtime | containerd |
 | etcd | Host deployment on the control-plane node |
@@ -55,7 +55,7 @@ kubespray/
 │           └── k8s_cluster/
 │               ├── addons.yml
 │               └── k8s-cluster.yml
-└── upstream/                           # official v2.31.0; ignored by Git
+└── upstream/                           # official v2.32.0; ignored by Git
 ```
 
 ## Implementation details
@@ -86,13 +86,13 @@ local `inventory/dev/artifacts/` directory.
 
 `group_vars/k8s_cluster/k8s-cluster.yml` contains the core cluster settings:
 
-- Kubernetes `1.35.4`, containerd, and host-based etcd.
+- Kubernetes `1.36.4`, containerd, and host-based etcd.
 - Cilium as the CNI.
 - kube-proxy retained in IPVS mode; Cilium kube-proxy replacement is disabled.
 - Pod CIDR `10.233.64.0/18` and service CIDR `10.233.0.0/18`.
 - CoreDNS and NodeLocal DNSCache.
 - Automatic certificate renewal.
-- Anonymous API authentication enabled because Kubespray v2.31.0 performs an
+- Anonymous API authentication enabled because Kubespray performs an
   unauthenticated `/healthz` request during control-plane bootstrap. Disabling
   it makes that bootstrap handler receive HTTP 401.
 
@@ -144,21 +144,21 @@ It validates:
 The dedicated disk must contain no data that needs to be retained before its
 first preparation run.
 
-## Obtain Kubespray v2.31.0
+## Obtain Kubespray v2.32.0
 
-The ignored `upstream/` directory must be an official Kubespray v2.31.0
+The ignored `upstream/` directory must be an official Kubespray v2.32.0
 checkout. From this directory, create it when it is absent:
 
 ```bash
-git clone --branch v2.31.0 --depth 1 \
+git clone --branch v2.32.0 --depth 1 \
   https://github.com/kubernetes-sigs/kubespray.git upstream
 
 git -C upstream describe --tags --exact-match
 ```
 
-The final command must print `v2.31.0`.
+The final command must print `v2.32.0`.
 
-## Recommended execution with the Kubespray container
+## Alternative execution with the Kubespray container
 
 The Kubespray image contains its tested Ansible and Python dependencies. Start
 one interactive container from this directory and mount the inventory, local
@@ -171,8 +171,8 @@ docker run --rm -it --network host \
   --mount type=bind,source="$PWD/inventory/dev",target=/inventory \
   --mount type=bind,source="$PWD/pre-installation",target=/pre-installation,readonly \
   --mount type=bind,source="$PWD/post-installation",target=/post-installation,readonly \
-  --mount type=bind,source="$HOME/.ssh/id_4work",target=/root/.ssh/id_4work,readonly \
-  quay.io/kubespray/kubespray:v2.31.0 bash
+  --mount type=bind,source="$HOME/.ssh/id_4demo",target=/root/.ssh/id_4demo,readonly \
+  quay.io/kubespray/kubespray:v2.32.0 bash
 ```
 
 The image opens in `/kubespray`, which contains the official playbooks. Run
@@ -184,7 +184,7 @@ the following commands inside that container in this order.
 ansible-playbook \
   -i /inventory/hosts.yml \
   /pre-installation/preflight.yml \
-  --private-key /root/.ssh/id_4work
+  --private-key /root/.ssh/id_4demo
 ```
 
 This playbook intentionally makes no changes. Fix every reported error before
@@ -197,7 +197,7 @@ ansible-playbook \
   -i /inventory/hosts.yml \
   /pre-installation/prepare-longhorn-hosts.yml \
   --become \
-  --private-key /root/.ssh/id_4work
+  --private-key /root/.ssh/id_4demo
 ```
 
 ### 3. Install the complete Kubernetes cluster
@@ -207,7 +207,7 @@ ansible-playbook \
   -i /inventory/hosts.yml \
   cluster.yml \
   --become \
-  --private-key /root/.ssh/id_4work
+  --private-key /root/.ssh/id_4demo
 ```
 
 ### 4. Install post-Kubespray components
@@ -250,27 +250,31 @@ inventory/dev/artifacts/kubectl
 inventory/dev/artifacts/kubectl.sh
 ```
 
-## Direct execution with a local Ansible installation
+## Recommended direct execution from the host
 
-If the Kubespray requirements are already installed locally, run the same
-playbooks directly from this directory:
+Create an isolated virtual environment from the pinned Kubespray requirements,
+then run the playbooks directly from this directory:
 
 ```bash
+python3 -m venv .venv-kubespray
+.venv-kubespray/bin/pip install -r upstream/requirements.txt
+source .venv-kubespray/bin/activate
+
 ansible-playbook -i inventory/dev/hosts.yml \
   pre-installation/preflight.yml \
-  --private-key ~/.ssh/id_4work
+  --private-key ~/.ssh/id_4demo
 
 ansible-playbook -i inventory/dev/hosts.yml \
   pre-installation/prepare-longhorn-hosts.yml \
   --become \
-  --private-key ~/.ssh/id_4work
+  --private-key ~/.ssh/id_4demo
 
 cd upstream
 
 ansible-playbook -i ../inventory/dev/hosts.yml \
   cluster.yml \
   --become \
-  --private-key ~/.ssh/id_4work
+  --private-key ~/.ssh/id_4demo
 
 cd ..
 
@@ -278,8 +282,31 @@ ansible-playbook -i localhost, \
   post-installation/argocd-installation.yml
 ```
 
-Kubespray v2.31.0 pins its local Python dependencies in
-`upstream/requirements.txt`; notably, it expects Ansible `11.13.0`.
+Kubespray v2.32.0 pins its local Python dependencies in
+`upstream/requirements.txt`; notably, it expects Ansible `12.3.0`. With
+Ansible 12, boolean extra variables must be passed as JSON booleans instead of
+`-e key=true` strings.
+
+## Upgrading the existing cluster
+
+Take and validate an etcd snapshot plus the essential Vault and Keycloak
+backups before every Kubernetes minor-version upgrade. Upgrade only one minor
+version at a time and use Kubespray's graceful upgrade playbook with one node
+per batch:
+
+```bash
+ansible-playbook \
+  -i /inventory/hosts.yml \
+  upgrade-cluster.yml \
+  --become \
+  --private-key /root/.ssh/id_4demo \
+  -e '{"serial": 1, "upgrade_node_confirm": true, "upgrade_node_post_upgrade_confirm": true}'
+```
+
+The current topology has one control-plane and one etcd member, so API access
+is unavailable briefly while `platform-dev-cp-01` is upgraded. Confirm etcd,
+Cilium, DNS, kube-vip and Longhorn health before approving each subsequent
+worker.
 
 ## Verification
 
@@ -314,7 +341,7 @@ cd upstream
 ansible-playbook -i ../inventory/dev/hosts.yml \
   reset.yml \
   --become \
-  --private-key ~/.ssh/id_4work
+  --private-key ~/.ssh/id_4demo
 ```
 
 Type `yes` at the confirmation prompt. Reset is destructive to Kubernetes and
