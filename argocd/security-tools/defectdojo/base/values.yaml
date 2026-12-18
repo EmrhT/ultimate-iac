@@ -112,6 +112,12 @@ django:
                                       </th>
           """
           severity_cell_anchor = """<td class="centered severity-sort" data-severity="{{ finding.severity_display }}">"""
+          datatable_severity_anchor = """                    { "data": "severity" },"""
+          datatable_cvss_column = """
+                    { "data": "cvssv3_score", "type": "num" },"""
+          server_sort_severity_anchor = """                'severity',"""
+          server_sort_cvss_column = """
+                'cvssv3_score',"""
           cvss_cell = """                                        <td class="nowrap centered">
                                               {% if system_settings.enable_cvss3_display and finding.cvssv3_score != None %}
                                                   <span{% if finding.cvssv3 %} title="{{ finding.cvssv3 }}"{% endif %}>{{ finding.cvssv3_score }}</span>
@@ -125,6 +131,10 @@ django:
               raise RuntimeError("DefectDojo findings-list severity header changed; review the CVSS overlay")
           if template.count(severity_cell_anchor) != 1:
               raise RuntimeError("DefectDojo findings-list severity cell changed; review the CVSS overlay")
+          if template.count(datatable_severity_anchor) != 1:
+              raise RuntimeError("DefectDojo findings-list DataTables columns changed; review the CVSS overlay")
+          if template.count(server_sort_severity_anchor) != 1:
+              raise RuntimeError("DefectDojo findings-list server-sort columns changed; review the CVSS overlay")
 
           header_anchor_position = template.index(severity_header_anchor)
           header_end = template.index("</th>", header_anchor_position) + len("</th>")
@@ -133,6 +143,17 @@ django:
           cell_anchor_position = template.index(severity_cell_anchor)
           cell_end = template.index("</td>", cell_anchor_position) + len("</td>")
           template = template[:cell_end] + "\n" + cvss_cell + template[cell_end:]
+
+          template = template.replace(
+              datatable_severity_anchor,
+              datatable_severity_anchor + datatable_cvss_column,
+              1,
+          )
+          template = template.replace(
+              server_sort_severity_anchor,
+              server_sort_severity_anchor + server_sort_cvss_column,
+              1,
+          )
           target.write_text(template)
       securityContext:
         runAsNonRoot: true
