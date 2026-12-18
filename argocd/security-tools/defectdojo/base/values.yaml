@@ -81,6 +81,80 @@ dbMigrationChecker:
 
 django:
   replicas: 1
+  # DefectDojo OSS stores CVSS scores but does not expose them in the findings
+  # list. Build a version-pinned template overlay at Pod startup so the list
+  # includes a sortable CVSS v3 column without maintaining a complete copy of
+  # the upstream template. The init image intentionally repeats the Django
+  # image digest above and must be upgraded with it. Exact marker checks then
+  # fail startup if the new upstream template requires this overlay's anchors
+  # to be reviewed.
+  extraVolumes:
+    - name: cvss-findings-list-template
+      emptyDir: {}
+  extraInitContainers:
+    - name: add-cvss-findings-list-column
+      image: docker.io/defectdojo/defectdojo-django@sha256:86f69fd745622d61073d1544ca89806c8bff60cdaa333406ce7c7939d3015920
+      imagePullPolicy: IfNotPresent
+      command:
+        - python
+        - -c
+      args:
+        - |
+          from pathlib import Path
+
+          source = Path("/app/dojo/templates/dojo/findings_list_snippet.html")
+          target = Path("/custom-templates/findings_list_snippet.html")
+          template = source.read_text()
+
+          severity_header_anchor = "{% dojo_sort request 'Severity' 'numerical_severity' %}"
+          cvss_header = """                                    <th class="nowrap centered" scope="col">
+                                          {% dojo_sort request 'CVSS v3' 'cvssv3_score' %}
+                                      </th>
+          """
+          severity_cell_anchor = """<td class="centered severity-sort" data-severity="{{ finding.severity_display }}">"""
+          cvss_cell = """                                        <td class="nowrap centered">
+                                              {% if system_settings.enable_cvss3_display and finding.cvssv3_score != None %}
+                                                  <span{% if finding.cvssv3 %} title="{{ finding.cvssv3 }}"{% endif %}>{{ finding.cvssv3_score }}</span>
+                                              {% else %}
+                                                  N/A
+                                              {% endif %}
+                                          </td>
+          """
+
+          if template.count(severity_header_anchor) != 1:
+              raise RuntimeError("DefectDojo findings-list severity header changed; review the CVSS overlay")
+          if template.count(severity_cell_anchor) != 1:
+              raise RuntimeError("DefectDojo findings-list severity cell changed; review the CVSS overlay")
+
+          header_anchor_position = template.index(severity_header_anchor)
+          header_end = template.index("</th>", header_anchor_position) + len("</th>")
+          template = template[:header_end] + "\n" + cvss_header + template[header_end:]
+
+          cell_anchor_position = template.index(severity_cell_anchor)
+          cell_end = template.index("</td>", cell_anchor_position) + len("</td>")
+          template = template[:cell_end] + "\n" + cvss_cell + template[cell_end:]
+          target.write_text(template)
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+          ephemeral-storage: 8Mi
+        limits:
+          cpu: 100m
+          memory: 64Mi
+          ephemeral-storage: 32Mi
+      volumeMounts:
+        - name: cvss-findings-list-template
+          mountPath: /custom-templates
   autoscaling:
     enabled: false
   ingress:
@@ -102,6 +176,11 @@ django:
         memory: 128Mi
         ephemeral-storage: 256Mi
   uwsgi:
+    extraVolumeMounts:
+      - name: cvss-findings-list-template
+        mountPath: /app/dojo/templates/dojo/findings_list_snippet.html
+        subPath: findings_list_snippet.html
+        readOnly: true
     resources:
       requests:
         cpu: 250m
