@@ -10,7 +10,7 @@ cilium_version: 1.19.11
 
 # Keep kube-proxy for a conservative Cilium deployment. Service LoadBalancer
 # addresses will be managed by GitOps, so Cilium L2 announcements stay disabled.
-kube_proxy_mode: ipvs
+kube_proxy_mode: nftables
 kube_proxy_strict_arp: true
 # kube-proxy uses one shared configuration across all nodes, so bind metrics on
 # every node interface for the Prometheus ServiceMonitor to reach port 10249.
