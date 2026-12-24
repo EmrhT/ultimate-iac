@@ -55,7 +55,7 @@
         <mxCell id="origin-config" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=13;" value="&lt;b&gt;Origin mapping&lt;/b&gt;&lt;br&gt;address + protocol + TLS behavior&lt;br&gt;defined in remote Tunnel config" vertex="1">
           <mxGeometry height="95" width="135" x="1070" y="420" as="geometry" />
         </mxCell>
-        <mxCell id="traefik" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=14;strokeWidth=2;" value="&lt;b&gt;Traefik Gateway / Service&lt;/b&gt;&lt;br&gt;MetalLB VIP 192.168.122.120 :80/:443&lt;br&gt;kube-proxy/IPVS selects an endpoint&lt;br&gt;websecure terminates *.no-name.win TLS" vertex="1">
+        <mxCell id="traefik" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=14;strokeWidth=2;" value="&lt;b&gt;Traefik Gateway / Service&lt;/b&gt;&lt;br&gt;MetalLB VIP 192.168.122.120 :80/:443&lt;br&gt;kube-proxy/nftables selects an endpoint&lt;br&gt;websecure terminates *.no-name.win TLS" vertex="1">
           <mxGeometry height="130" width="195" x="1270" y="400" as="geometry" />
         </mxCell>
         <mxCell id="http-routes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#065F46;fontSize=14;" value="&lt;b&gt;Gateway API HTTPRoutes&lt;/b&gt;&lt;br&gt;hostname + path matching&lt;br&gt;cross-namespace parentRefs&lt;br&gt;backend Service and port" vertex="1">

@@ -58,13 +58,13 @@
         <mxCell id="longhorn-prep" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#F97316;fontColor=#7C2D12;fontSize=14;" value="&lt;b&gt;prepare-longhorn-hosts.yml&lt;/b&gt;&lt;br&gt;iSCSI/NFS prerequisites&lt;br&gt;/dev/vdb1 → /var/lib/longhorn" vertex="1">
           <mxGeometry height="100" width="160" x="965" y="155" as="geometry" />
         </mxCell>
-        <mxCell id="base-cluster" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=14;" value="&lt;b&gt;Kubernetes base cluster&lt;/b&gt;&lt;br&gt;v1.35.4 · containerd · Cilium&lt;br&gt;kube-vip · CoreDNS · Helm" vertex="1">
+        <mxCell id="base-cluster" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=14;" value="&lt;b&gt;Kubernetes base cluster&lt;/b&gt;&lt;br&gt;v1.36.4 · containerd · Cilium&lt;br&gt;kube-proxy nftables · kube-vip · CoreDNS" vertex="1">
           <mxGeometry height="105" width="205" x="920" y="285" as="geometry" />
         </mxCell>
         <mxCell id="client-artifacts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontSize=14;" value="&lt;b&gt;Kubespray artifacts&lt;/b&gt;&lt;br&gt;admin.conf · kubectl&lt;br&gt;written to inventory/dev/artifacts" vertex="1">
           <mxGeometry height="90" width="170" x="1195" y="160" as="geometry" />
         </mxCell>
-        <mxCell id="argocd-install" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#7F1D1D;fontSize=14;" value="&lt;b&gt;argocd-installation.yml&lt;/b&gt;&lt;br&gt;pinned v3.4.2 manifest + SHA-256&lt;br&gt;images rewritten to digests" vertex="1">
+        <mxCell id="argocd-install" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#7F1D1D;fontSize=14;" value="&lt;b&gt;argocd-installation.yml&lt;/b&gt;&lt;br&gt;pinned v3.4.13 manifest + SHA-256&lt;br&gt;images rewritten to digests" vertex="1">
           <mxGeometry height="90" width="185" x="1395" y="160" as="geometry" />
         </mxCell>
         <mxCell id="argocd-running" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;fontColor=#831843;fontSize=14;" value="&lt;b&gt;Argo CD running&lt;/b&gt;&lt;br&gt;CRDs + controllers ready&lt;br&gt;but no platform Apps yet" vertex="1">

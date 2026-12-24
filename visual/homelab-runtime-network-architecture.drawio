@@ -7,7 +7,7 @@
         <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#1F2937;" value="Homelab Kubernetes Internal Network and East–West Traffic" vertex="1">
           <mxGeometry height="40" width="1170" x="315" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#4B5563;" value="Node and Pod address spaces · Service resolution and IPVS · Cilium same-node/VXLAN forwarding · identity policy · cluster DNS and Hubble" vertex="1">
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#4B5563;" value="Node and Pod address spaces · Service resolution and nftables · Cilium same-node/VXLAN forwarding · identity policy · cluster DNS and Hubble" vertex="1">
           <mxGeometry height="25" width="1300" x="250" y="65" as="geometry" />
         </mxCell>
         <mxCell id="foundation-group" parent="1" style="swimlane;html=1;rounded=1;startSize=32;fillColor=#F8FAFC;strokeColor=#64748B;fontStyle=1;fontColor=#334155;fontSize=15;" value="Internal network foundations — component roles and address ownership" vertex="1">
@@ -22,7 +22,7 @@
         <mxCell id="cilium-foundation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#065F46;fontSize=12;" value="&lt;b&gt;Cilium datapath&lt;/b&gt;&lt;br&gt;Pod interfaces and identities&lt;br&gt;same-node eBPF forwarding&lt;br&gt;cross-node VXLAN encapsulation&lt;br&gt;NetworkPolicy enforcement + Hubble" vertex="1">
           <mxGeometry height="120" width="285" x="685" y="155" as="geometry" />
         </mxCell>
-        <mxCell id="service-foundation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;fontSize=12;" value="&lt;b&gt;kube-proxy / IPVS&lt;/b&gt;&lt;br&gt;programs ClusterIP virtual services&lt;br&gt;selects ready EndpointSlice targets&lt;br&gt;iptables/ipset support marking and SNAT&lt;br&gt;Cilium replacement: false" vertex="1">
+        <mxCell id="service-foundation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;fontSize=12;" value="&lt;b&gt;kube-proxy / nftables&lt;/b&gt;&lt;br&gt;programs nftables Service rules and maps&lt;br&gt;selects ready EndpointSlice targets&lt;br&gt;handles Service NAT and masquerading&lt;br&gt;Cilium replacement: false" vertex="1">
           <mxGeometry height="120" width="300" x="1000" y="155" as="geometry" />
         </mxCell>
         <mxCell id="dns-foundation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=12;" value="&lt;b&gt;Internal naming&lt;/b&gt;&lt;br&gt;NodeLocal DNS: 169.254.25.10 on every node&lt;br&gt;CoreDNS Service: 10.233.0.3&lt;br&gt;cluster.local records follow Service and Endpoint state" vertex="1">
@@ -40,7 +40,7 @@
         <mxCell id="target-choice" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=12;" value="&lt;b&gt;Destination form&lt;/b&gt;&lt;br&gt;Pod IP or Service?" vertex="1">
           <mxGeometry height="110" width="175" x="315" y="447" as="geometry" />
         </mxCell>
-        <mxCell id="service-path" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;fontSize=12;" value="&lt;b&gt;Service ClusterIP path&lt;/b&gt;&lt;br&gt;optional DNS name resolves to ClusterIP&lt;br&gt;kube-proxy IPVS selects&amp;nbsp;&lt;div&gt;a ready EndpointSlice target&lt;br&gt;selected Pod IP then follows the Cilium datapath&lt;/div&gt;" vertex="1">
+        <mxCell id="service-path" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;fontSize=12;" value="&lt;b&gt;Service ClusterIP path&lt;/b&gt;&lt;br&gt;optional DNS name resolves to ClusterIP&lt;br&gt;kube-proxy nftables rules select&lt;div&gt;a ready EndpointSlice target&lt;br&gt;selected Pod IP then follows the Cilium datapath&lt;/div&gt;" vertex="1">
           <mxGeometry height="100" width="285" x="535" y="510" as="geometry" />
         </mxCell>
         <mxCell id="cilium-forwarding" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=12;strokeWidth=2;" value="&lt;b&gt;Cilium endpoint forwarding&lt;/b&gt;&lt;br&gt;routes to local endpoint or remote node tunnel endpoint&lt;br&gt;preserves workload identity context&lt;br&gt;reply traffic follows connection state" vertex="1">
@@ -52,7 +52,7 @@
         <mxCell id="destination-pod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=12;strokeWidth=2;" value="&lt;b&gt;Destination Pod&lt;/b&gt;&lt;br&gt;ready endpoint receives permitted traffic&lt;br&gt;denial becomes a Hubble POLICY_DENIED flow with source, destination, port and node context" vertex="1">
           <mxGeometry height="125" width="250" x="1470" y="440" as="geometry" />
         </mxCell>
-        <mxCell id="eastwest-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=8;fillColor=#F8FAFC;strokeColor=#94A3B8;fontColor=#334155;fontSize=12;" value="&lt;b&gt;Important boundary&lt;/b&gt; — IPVS chooses an endpoint only for Service traffic. It does not carry the packet between Pods. Cilium owns Pod reachability and policy for both direct Pod-IP and Service-selected traffic; VXLAN is used only when the selected Pod is on another node." vertex="1">
+        <mxCell id="eastwest-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=8;fillColor=#F8FAFC;strokeColor=#94A3B8;fontColor=#334155;fontSize=12;" value="&lt;b&gt;Important boundary&lt;/b&gt; — kube-proxy nftables rules select endpoints for Service traffic. Cilium provides Pod reachability and policy for direct Pod-IP and Service-selected traffic; VXLAN is used only when the selected Pod is on another node." vertex="1">
           <mxGeometry height="40" width="1665" x="55" y="625" as="geometry" />
         </mxCell>
         <mxCell id="dns-group" parent="1" style="swimlane;html=1;rounded=1;startSize=32;fillColor=#EFF6FF;strokeColor=#2563EB;fontStyle=1;fontColor=#1E3A8A;fontSize=15;" value="Cluster DNS and service discovery" vertex="1">
@@ -82,7 +82,7 @@
         <mxCell id="visibility" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=9;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=12;" value="&lt;b&gt;Hubble visibility&lt;/b&gt;&lt;br&gt;Relay/UI provides recent cluster-wide flow context; each node buffers up to 65,535 events. Only DROPPED/ERROR flows are exported to rotating node-local files (15 MiB/node), collected into Elasticsearch. Prometheus drop metrics drive policy-denial PagerDuty alarms." vertex="1">
           <mxGeometry height="115" width="550" x="620" y="930" as="geometry" />
         </mxCell>
-        <mxCell id="checks" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=9;fillColor=#FFF7ED;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=12;" value="&lt;b&gt;First checks for an east–west failure&lt;/b&gt;&lt;br&gt;1. Resolve the name through NodeLocal DNS/CoreDNS.&lt;br&gt;2. For a Service, inspect ClusterIP, EndpointSlices and IPVS state.&lt;br&gt;3. Inspect Cilium endpoint identity, policy and cross-node tunnel health.&lt;br&gt;4. Use Hubble to distinguish DNS, no-endpoint, routing and policy denial.&lt;br&gt;&lt;b&gt;North–south failures:&lt;/b&gt; see north-south-access-architecture.drawio." vertex="1">
+        <mxCell id="checks" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=9;fillColor=#FFF7ED;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=12;" value="&lt;b&gt;First checks for an east–west failure&lt;/b&gt;&lt;br&gt;1. Resolve the name through NodeLocal DNS/CoreDNS.&lt;br&gt;2. Inspect ClusterIP, EndpointSlices and kube-proxy nftables rules.&lt;br&gt;3. Inspect Cilium endpoint identity, policy and cross-node tunnel health.&lt;br&gt;4. Use Hubble to distinguish DNS, no-endpoint, routing and policy denial.&lt;br&gt;&lt;b&gt;North–south failures:&lt;/b&gt; see north-south-access-architecture.drawio." vertex="1">
           <mxGeometry height="130" width="545" x="1200" y="920" as="geometry" />
         </mxCell>
         <mxCell id="e-source-choice" edge="1" parent="1" source="source-pod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;endArrow=block;endFill=1;fontSize=12;" target="target-choice">
