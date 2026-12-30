@@ -93,6 +93,8 @@ kube_pods_subnet: 10.233.64.0/18
 kube_network_node_prefix: 24
 
 dns_mode: coredns
+# Override Kubespray's default CoreDNS 1.14.2 to pick up dependency fixes.
+coredns_version: "1.15.0"
 enable_nodelocaldns: true
 
 kube_api_anonymous_auth: true
