@@ -97,6 +97,14 @@ capability lists in the linked policy files.
 | UID, privilege, capabilities | Longhorn kubelet-discovery Pod and Hubble collector exceptions; narrowly scoped Falco, Cilium, Cilium Envoy, kube-vip, NodeLocal DNS, Longhorn CSI, MetalLB speaker and Grafana init capability sets. | [pod security](../argocd/infra-security/kyverno-policies/base/pod-security.yaml) |
 | Host access | Exact collector, Falco, Cilium, control-plane, Longhorn, MetalLB, node-exporter and kube-bench identities plus component-specific paths and ports. | [network and storage](../argocd/infra-security/kyverno-policies/base/network-storage.yaml) |
 
+For the Cilium 1.19.12 rollout, the existing host-access and capability
+exceptions also cover the exact 1.19.12 agent and chart Envoy image digests;
+the host-access exception additionally covers the exact 1.19.12 operator
+digest. Existing exact-image entries remain valid during rollout and rollback;
+namespace, service account, container and capability restrictions are
+unchanged. See the two policy sources above for exact references. These are
+declared Git changes until synced; verify live policies and running image IDs.
+
 **Review required:** image-reference and host-access exceptions still include
 Kubernetes component tags `v1.35.4`, while the inventory now pins `v1.36.4`.
 Do not assume the old exception applies to the new image. Confirm live reports

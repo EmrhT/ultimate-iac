@@ -63,21 +63,27 @@ spec:
         variables.serviceAccount == 'cilium' &&
         variables.containers.exists(c,
           c.name == 'cilium-agent' &&
-          c.image == 'quay.io/cilium/cilium:v1.19.11@sha256:645cc6f3bca651f48255c08aa235581ff39129c158c4d12af5f656e19995ca63')
+          c.image in [
+            'quay.io/cilium/cilium:v1.19.11@sha256:645cc6f3bca651f48255c08aa235581ff39129c158c4d12af5f656e19995ca63',
+            'quay.io/cilium/cilium:v1.19.12@sha256:399b1b1ce05dd902d6aca409b8eba2d146498d7017963ff7b256f4d33f52687a'])
     - name: isCiliumEnvoy
       expression: >-
         object.metadata.namespace == 'kube-system' &&
         variables.serviceAccount == 'cilium-envoy' &&
         variables.containers.exists(c,
           c.name == 'cilium-envoy' &&
-          c.image == 'quay.io/cilium/cilium-envoy:v1.38.8-1792733059-cd15cd6895980581ffad343a9a47c44b507387f8@sha256:dfdee624883c419b253ecdecf9fb6a001c05900dda19914e241db053c94bd987')
+          c.image in [
+            'quay.io/cilium/cilium-envoy:v1.38.8-1792733059-cd15cd6895980581ffad343a9a47c44b507387f8@sha256:dfdee624883c419b253ecdecf9fb6a001c05900dda19914e241db053c94bd987',
+            'quay.io/cilium/cilium-envoy:v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8@sha256:1e8c95f83ea8b4837790e8277d0cacf585e8dfca29bcb0807967bc1a2c6e8411'])
     - name: isCiliumOperator
       expression: >-
         object.metadata.namespace == 'kube-system' &&
         variables.serviceAccount == 'cilium-operator' &&
         variables.containers.exists(c,
           c.name == 'cilium-operator' &&
-          c.image == 'quay.io/cilium/operator-generic:v1.19.11@sha256:1844dfff32907db51b4dd929c2eea6612225f0fb5ce0394b511187f571c7e394')
+          c.image in [
+            'quay.io/cilium/operator-generic:v1.19.11@sha256:1844dfff32907db51b4dd929c2eea6612225f0fb5ce0394b511187f571c7e394',
+            'quay.io/cilium/operator-generic:v1.19.12@sha256:2f8022870a042862f734ee604242fc57356fac84dfbe3a1f0753f30330460e7a'])
     - name: isKubeAPIServer
       expression: >-
         object.metadata.namespace == 'kube-system' &&
